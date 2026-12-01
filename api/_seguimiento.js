@@ -10,8 +10,8 @@
 import { createHash, createHmac } from "node:crypto";
 import { BASE_URL, calcularCarta } from "./_lib.js";
 
-// Interruptor general: hasta que Jor apruebe los textos, solo simula (no manda nada).
-export const ACTIVO = false;
+// Interruptor general: activado el 1/12/2026 con el OK de Jor a los dos textos.
+export const ACTIVO = true;
 // Tope por corrida: el plan gratis de Brevo permite 300 emails por día entre las dos páginas.
 export const TOPE_DIARIO = 120;
 // El tercer email (cierre) depende de la decisión de precio de lanzamiento.
