@@ -844,11 +844,11 @@ function showResult(notice){
   show('sResult');
   if(once('view_paywall_'+S.u+S.t)){ga('view_paywall');fb('ViewContent',{content_name:'Reporte Astrotipo',value:CONFIG.precio,currency:'ARS'});}
 }
-// Pago integrado (Payment Brick de Mercado Pago). En prueba: se activa entrando con ?pago=nuevo
-// (queda recordado en este navegador; ?pago=viejo lo desactiva).
+// Pago integrado (Payment Brick de Mercado Pago): activo para todos desde el 1/12/2026.
+// ?pago=viejo vuelve al pago en la página de Mercado Pago (queda recordado en este navegador; ?pago=nuevo lo revierte).
 const PAGO_NUEVO=(()=>{try{const q=new URLSearchParams(location.search).get('pago');
-  if(q==='nuevo')localStorage.setItem('pago_nuevo','1');if(q==='viejo')localStorage.removeItem('pago_nuevo');
-  return localStorage.getItem('pago_nuevo')==='1';}catch(e){return false;}})();
+  if(q==='viejo')localStorage.setItem('pago_viejo','1');if(q==='nuevo')localStorage.removeItem('pago_viejo');
+  return localStorage.getItem('pago_viejo')!=='1';}catch(e){return true;}})();
 function marcarInicioPago(){ga('begin_checkout',{value:CONFIG.precio,currency:'ARS'});fb('InitiateCheckout',{value:CONFIG.precio,currency:'ARS',num_items:1});}
 async function irAMercadoPago(yaMarcado){const btn=$('payBtn'),err=$('payErr');err.hidden=true;btn.disabled=true;btn.textContent='Abriendo Mercado Pago…';
   if(!yaMarcado)marcarInicioPago();
