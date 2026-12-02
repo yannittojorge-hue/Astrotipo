@@ -55,7 +55,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           sender: { name: "Astrotipo", email: "hola@astrotipo.com.ar" },
           to: [{ email: c.email, name: String(c.attrs.NOMBRE || "").slice(0, 60) || undefined }],
-          replyTo: { email: process.env.EMAIL_RESPUESTA || "yannittojorge@gmail.com", name: "Astrotipo" },
+          replyTo: { email: "hola@astrotipo.com.ar", name: "Astrotipo" },
           subject: mail.asunto,
           htmlContent: mail.html,
           tags: ["seguimiento-astrotipo", "seguimiento-" + c.paso],
