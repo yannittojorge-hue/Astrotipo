@@ -53,7 +53,7 @@ export default async function handler(req, res) {
         method: "POST",
         headers: { "Content-Type": "application/json", "api-key": apiKey },
         body: JSON.stringify({
-          sender: { name: "Astrotipo", email: process.env.EMAIL_REMITENTE || "hola@astrotipo.com.ar" },
+          sender: { name: "Astrotipo", email: "hola@astrotipo.com.ar" },
           to: [{ email: c.email, name: String(c.attrs.NOMBRE || "").slice(0, 60) || undefined }],
           replyTo: { email: process.env.EMAIL_RESPUESTA || "yannittojorge@gmail.com", name: "Astrotipo" },
           subject: mail.asunto,

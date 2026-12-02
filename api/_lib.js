@@ -325,7 +325,7 @@ export async function enviarReportePorEmail({ perfil, carta, reporte }) {
       method: "POST",
       headers: { "Content-Type": "application/json", "api-key": apiKey },
       body: JSON.stringify({
-        sender: { name: "Astrotipo", email: process.env.EMAIL_REMITENTE || "hola@astrotipo.com.ar" },
+        sender: { name: "Astrotipo", email: "hola@astrotipo.com.ar" },
         to: [{ email: emailNorm(email), name: perfil.nombre }],
         replyTo: { email: process.env.EMAIL_RESPUESTA || "yannittojorge@gmail.com", name: "Astrotipo" },
         subject: `Tu reporte Astrotipo: Tipo ${perfil.eneatipo} con Sol en ${carta.puntos.Sol.signo}`,
