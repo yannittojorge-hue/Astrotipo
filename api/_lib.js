@@ -314,7 +314,7 @@ export async function enviarReportePorEmail({ perfil, carta, reporte }) {
   ${reporteParaEmail(reporte)}
 </td></tr>
 <tr><td style="padding:18px 28px 26px 28px;border-top:1px solid #DDE2EA;font-size:13px;line-height:1.6;color:#7A8296;">
-  Tenés garantía de 7 días: si el reporte no te aporta valor, respondé este email y te devolvemos el 100%.<br>
+  Si el reporte no te convence, respondé este email y te devolvemos el 100%.<br>
   Astrotipo · <a href="${BASE_URL}" style="color:${AZUL};">astrotipo.com.ar</a>
 </td></tr>
 </table></td></tr></table></body></html>`;

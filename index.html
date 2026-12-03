@@ -35,6 +35,24 @@ body>*{position:relative;z-index:1}
 .sample,.opt{border-radius:16px}
 .cross{border-left:0;border-radius:16px;background:var(--soft)}
 
+/* Prueba social */
+.proof{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+.proof .stars{color:var(--accent);letter-spacing:2px;font-size:.85rem}
+.proof b{color:var(--ink);font-weight:600}
+/* Aliento durante el test */
+.cheer{display:flex;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:-18px 0 22px;font-size:.92rem;animation:cheerIn .35s ease}
+.cheer::before{content:"✦";color:var(--accent)}
+@keyframes cheerIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.part2{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:.95rem}
+.part2 b{color:var(--accent)}
+/* Confianza en el pago */
+.trustrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.trustrow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--muted);line-height:1.4}
+.trustrow b{color:var(--ink);font-size:.9rem}
+.trustrow i{font-style:normal;color:var(--accent);font-size:1.1rem}
+.paybar .btn{white-space:nowrap}
+@media (max-width:560px){.trustrow{grid-template-columns:1fr;gap:8px}.trustrow div{display:grid;grid-template-columns:22px 1fr;column-gap:10px;row-gap:0;padding:10px 12px}.trustrow i{grid-row:span 2;align-self:center;text-align:center}.paybar .btn{padding:14px 20px}}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1000px 640px at 78% 6%,#2B3364 0%,rgba(43,51,100,0) 70%) no-repeat,var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -76,7 +94,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .hero-wheel{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
 .wheel{width:100%;aspect-ratio:1;max-width:min(440px,100%)}
 .wheel-cap{font-size:.78rem;text-align:center}
-@media (max-width:760px){.hero{grid-template-columns:1fr;gap:24px;padding-block:8px 40px}.hero-wheel{order:-1}.hero .wheel{max-width:300px}}
+@media (max-width:760px){.hero{grid-template-columns:1fr;gap:18px;padding-block:0 36px}.hero-copy{gap:16px}.hero h1{font-size:2rem}.hero-copy .lead{font-size:1rem}.hero .wheel{max-width:260px}}
 
 section.block{padding-block:56px;border-top:1px solid var(--line)}
 .block-head{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;max-width:640px}
@@ -269,6 +287,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
         <p class="lead">Un test de Eneagrama de 31 situaciones cotidianas y tu carta natal calculada con tu fecha, hora y lugar de nacimiento. Juntos explican cosas que por separado no alcanzan.</p>
         <div><button class="btn" type="button" data-go="quiz">Empezar el test</button></div>
         <div class="facts"><span>8 a 10 minutos</span><span>Desde el celular</span><span>Sin crear cuenta</span></div>
+        <div class="proof"><span class="stars" aria-hidden="true">✦✦✦✦✦</span><span>Más de <b>500 personas</b> ya descubrieron su mapa</span></div>
       </div>
       <div class="hero-wheel">
         <svg class="wheel" id="heroWheel" viewBox="-185 -185 370 370" role="img" aria-label="Rueda zodiacal con el cielo de hoy y el símbolo del Eneagrama en el centro"></svg>
@@ -338,7 +357,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <details><summary>¿Hacer el test cuesta algo?</summary><p>Hacer el test y ver tu cielo con el adelanto no tiene costo. El reporte completo es pago y lo decidís después de ver el adelanto.</p></details>
       <details><summary>¿En qué se basa?</summary><p>El Eneagrama sigue el modelo de Riso y Hudson: 9 tipos definidos por la motivación de fondo. La carta natal usa astrología tropical, con posiciones planetarias calculadas por efemérides astronómicas. Es una herramienta de autoconocimiento, no un diagnóstico ni una predicción.</p></details>
       <details><summary>¿Qué hacen con mis datos?</summary><p>Usamos tu fecha, hora y lugar de nacimiento solo para calcular tu carta, y tu email para mandarte el resultado. No los vendemos ni los compartimos fuera de lo necesario para armar tu reporte.</p></details>
-      <details><summary>¿Cómo se paga el reporte?</summary><p>Con Mercado Pago, en un solo pago y sin suscripciones. Si el reporte no te aporta valor, en los primeros 7 días te devolvemos el dinero.</p></details>
+      <details><summary>¿Cómo se paga el reporte?</summary><p>Con Mercado Pago, en un solo pago y sin suscripciones. Si el reporte no te convence, te devolvemos el dinero.</p></details>
     </div>
   </div></section>
 
@@ -358,6 +377,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
   <div class="wrap narrow screen">
     <div class="qtop"><span class="label" id="qSection">Parte 1 de 2 · Tus reacciones</span><span class="muted num" id="qCount"></span></div>
     <div class="bar"><i id="qBar"></i></div>
+    <p class="cheer" id="qCheer" hidden></p>
     <div class="qcard">
       <h2 id="qText"></h2>
       <p class="qhint" id="qHint">Elegí la reacción que más se parece a la tuya, aunque no sea exacta.</p>
@@ -375,6 +395,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <h2>¿Cuándo y dónde naciste?</h2>
       <p class="muted">Con esto calculamos la posición exacta del Sol, la Luna y los planetas en ese momento.</p>
     </div>
+    <p class="part2"><b>Parte 1 lista.</b> Ya sabemos cómo reaccionás y qué te mueve. Tu carta natal es la otra mitad del mapa: explica <i>cómo</i> se expresa todo eso en vos. Te lleva menos de un minuto.</p>
     <form class="form" id="birthForm" novalidate>
       <div class="field">
         <span class="flabel">Fecha de nacimiento</span>
@@ -454,6 +475,11 @@ td .gen{font-size:.76rem;color:var(--muted)}
     <div class="rsec">
       <span class="label">Se desbloquea con tu reporte</span>
       <div class="locks" id="rLocks"></div>
+      <div class="trustrow">
+        <div><i>⚡</i><b>Al instante</b><span>En pantalla, por email y en PDF.</span></div>
+        <div><i>✦</i><b>Garantía total</b><span>Si no te convence, te devolvemos el dinero.</span></div>
+        <div><i>🔒</i><b>Pago seguro</b><span>Con Mercado Pago. Pago único, sin suscripciones.</span></div>
+      </div>
     </div>
     <div class="rsec">
       <span class="label">Tu puntaje en los 9 tipos</span>
@@ -471,12 +497,12 @@ td .gen{font-size:.76rem;color:var(--muted)}
         <li><b>Tus vínculos</b><span>Tipo más compatible y afinidad por elementos.</span></li>
         <li><b>Prácticas para tu día a día</b><span>Pensadas para tu combinación de tipo y carta.</span></li>
       </ol>
-      <p class="help">Escrito con tu nombre · Descargable en PDF · Llega por email · Pago único, sin suscripciones · Garantía de 7 días</p>
+      <p class="help">Escrito con tu nombre · Descargable en PDF · Llega por email · Pago único, sin suscripciones · Si no te convence, te devolvemos el dinero</p>
     </div>
     <div class="spacer"></div>
   </div>
   <div class="paybar"><div class="wrap">
-    <div class="price"><b id="priceTxt"></b><small>Pago único con Mercado Pago</small></div>
+    <div class="price"><b id="priceTxt"></b><small>Si no te convence, te lo devolvemos</small></div>
     <button class="btn" type="button" id="payBtn">Desbloquear mi reporte</button>
   </div>
   <div class="wrap"><p class="err payerr" id="payErr" hidden></p></div></div>
@@ -486,7 +512,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <div class="sum"><span>Reporte Astrotipo completo</span><b id="paySum"></b></div>
       <p class="msg bad" id="payMsg" hidden></p>
       <div id="brickBox"></div>
-      <p class="trust">Pago procesado por Mercado Pago. No guardamos los datos de tu tarjeta. Pago único, sin suscripciones · Garantía de 7 días.</p>
+      <p class="trust">Pago procesado por Mercado Pago. No guardamos los datos de tu tarjeta. Pago único, sin suscripciones. Si no te convence, te devolvemos el dinero.</p>
       <p class="alt">¿Preferís pagar en la página de Mercado Pago? <button class="linkbtn" type="button" id="payRedirect">Ir a Mercado Pago</button></p>
     </div>
   </div>
@@ -551,6 +577,8 @@ if (CONFIG.metaPixel) {
 }
 const ga = (n, p) => { try { if (window.gtag) gtag("event", n, p || {}); } catch (e) {} };
 const fb = (n, p) => { try { if (window.fbq) fbq("track", n, p || {}); } catch (e) {} };
+// Embudo: una marca por etapa y por visita (se ve en el Administrador de eventos de Meta como E01_Portada, E02_Pregunta1, etc.)
+const paso = n => { try { const k = "paso_" + n; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); if (window.fbq) fbq("trackCustom", "E" + n); ga("paso_" + n); } catch (e) {} };
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -758,15 +786,18 @@ $('homeBtn').onclick=()=>show('sLanding');
 document.querySelectorAll('[data-go="quiz"]').forEach(b=>b.onclick=()=>{qi=Math.max(0,ans.indexOf(null));renderQ();show('sQuiz');ga('test_start');});
 
 /* ================= TEST ================= */
+const CHEER={8:'Buen ritmo. Ya se empieza a ver un patrón en tus respuestas.',15:'Vas por la mitad. Ya tenemos tu tendencia principal.',24:'Últimas preguntas: estamos afinando tu ala y tu instinto.',30:'Última pregunta de esta parte.'};
 function renderQ(){const q=QUIZ[qi];
-  $('qCount').textContent=(qi+1)+' de '+QUIZ.length;$('qBar').style.width=(qi/QUIZ.length*100)+'%';
+  const rest=Math.max(1,Math.ceil((QUIZ.length-qi)*14/60));$('qCount').textContent=(qi+1)+' de '+QUIZ.length+' · '+(qi===QUIZ.length-1?'última':'~'+rest+' min');
+  const ch=CHEER[qi];$('qCheer').hidden=!ch;if(ch)$('qCheer').textContent=ch;
+  if(qi===0)paso('02_Pregunta1');else if(qi===10)paso('03_Pregunta11');else if(qi===20)paso('04_Pregunta21');$('qBar').style.width=(qi/QUIZ.length*100)+'%';
   
   $('qText').textContent=q.s;$('qBack').hidden=qi===0;
   const box=$('qOpts');box.innerHTML='';
   q.keys.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(String(ans[qi])===String(k)?' sel':'');
     b.innerHTML='<span class="k">'+'ABCDE'[i]+'</span><span></span>';b.lastChild.textContent=q.o[k];
     b.onclick=()=>{ans[qi]=q.kind==='t'?Number(k):k;b.classList.add('sel');box.querySelectorAll('button').forEach(x=>x.disabled=true);
-      setTimeout(()=>{if(qi<QUIZ.length-1){qi++;renderQ();window.scrollTo(0,0);}else{$('qBar').style.width='100%';Object.assign(S,score(ans));save();ga('quiz_done');show('sBirth');}},180);};
+      setTimeout(()=>{if(qi<QUIZ.length-1){qi++;renderQ();window.scrollTo(0,0);}else{$('qBar').style.width='100%';Object.assign(S,score(ans));save();ga('quiz_done');paso('05_TestCompleto');show('sBirth');}},180);};
     box.appendChild(b);});}
 $('qBack').onclick=()=>{if(qi>0){qi--;renderQ();}};
 
@@ -806,7 +837,7 @@ $('birthForm').addEventListener('submit',e=>{e.preventDefault();const err=$('bir
   const h=nt?12:+$('bHour').value,mi=nt?0:+$('bMin').value;
   Object.assign(S,{u:Math.round(localToUTC(y,mo,d,h,mi,city.tz)/60000),h:nt?0:1,la:city.lat,lo:city.lon,c:(city.nombre).slice(0,30),d:pad(d)+'/'+pad(mo)+'/'+y,hm:nt?'':pad(h)+':'+pad(mi)});save();
   if(S.n)$('uName').value=S.n;if(S.e)$('uEmail').value=S.e;
-  show('sEmail');});
+  paso('06_Nacimiento');show('sEmail');});
 
 /* ================= EMAIL ================= */
 $('emailForm').addEventListener('submit',e=>{e.preventDefault();const n=$('uName').value.trim(),m=$('uEmail').value.trim(),err=$('emailErr');
@@ -816,7 +847,7 @@ $('emailForm').addEventListener('submit',e=>{e.preventDefault();const n=$('uName
   // Link para volver desde los emails sin repetir el test
   const r=b64url({n:S.n,t:S.t,w:S.w,i:S.i,s:S.s,u:S.u,h:S.h,la:S.la,lo:S.lo,c:S.c,d:S.d,hm:S.hm});
   fetch('/api/save_lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:S.e,nombre:S.n,r})}).catch(()=>{});
-  ga('generate_lead');fb('Lead');
+  ga('generate_lead');fb('Lead');paso('07_Email');
   runLoading(['Ubicando el cielo de tu nacimiento','Calculando Sol, Luna y planetas','Comparando los 9 eneatipos','Detectando tu ala y tu instinto','Cruzando tu carta con tu eneatipo'],'Armando tu mapa',showResult);});
 
 function runLoading(steps,title,done){show('sLoading');$('loadTitle').textContent=title;const svg=$('loadSvg');svg.innerHTML='';drawEnneagram(svg,92,null,palette(),{cls:'draw',sw:1.4,dots:false});
@@ -852,6 +883,7 @@ function showResult(notice){
   const scs=$('rScores');scs.innerHTML='';(S.s||[]).slice().sort((a,b)=>b-a).forEach(v=>{const r=document.createElement('div');r.className='sc';r.innerHTML='<span class="muted">Tipo ?</span><span class="track"><i></i></span><span class="n"></span>';r.querySelector('i').style.width=v+'%';r.children[2].textContent=v;scs.appendChild(r);});
   $('priceTxt').textContent=money(CONFIG.precio);$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
   show('sResult');
+  paso('08_Resultado');
   if(once('view_paywall_'+S.u+S.t)){ga('view_paywall');fb('ViewContent',{content_name:'Reporte Astrotipo',value:CONFIG.precio,currency:'ARS'});}
 }
 // Pago integrado (Payment Brick de Mercado Pago): activo para todos desde el 1/12/2026.
@@ -859,7 +891,7 @@ function showResult(notice){
 const PAGO_NUEVO=(()=>{try{const q=new URLSearchParams(location.search).get('pago');
   if(q==='viejo')localStorage.setItem('pago_viejo','1');if(q==='nuevo')localStorage.removeItem('pago_viejo');
   return localStorage.getItem('pago_viejo')!=='1';}catch(e){return true;}})();
-function marcarInicioPago(){ga('begin_checkout',{value:CONFIG.precio,currency:'ARS'});fb('InitiateCheckout',{value:CONFIG.precio,currency:'ARS',num_items:1});}
+function marcarInicioPago(){paso('09_TocaPagar');ga('begin_checkout',{value:CONFIG.precio,currency:'ARS'});fb('InitiateCheckout',{value:CONFIG.precio,currency:'ARS',num_items:1});}
 async function irAMercadoPago(yaMarcado){const btn=$('payBtn'),err=$('payErr');err.hidden=true;btn.disabled=true;btn.textContent='Abriendo Mercado Pago…';
   if(!yaMarcado)marcarInicioPago();
   try{const r=await fetch('/api/mp_create_preference',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token()})});
@@ -959,7 +991,7 @@ async function entregarReporte(paymentId){
     store.set('email_'+paymentId,true);
     // Se guarda para que, si recarga la página, no se vuelva a generar
     try{localStorage.setItem('reporte_'+paymentId,JSON.stringify(j));}catch(e){}
-    if(once('purchase_'+paymentId)){ga('purchase',{transaction_id:paymentId,value:CONFIG.precio,currency:'ARS'});fb('Purchase',{value:CONFIG.precio,currency:'ARS'});}
+    paso('10_Compra');if(once('purchase_'+paymentId)){ga('purchase',{transaction_id:paymentId,value:CONFIG.precio,currency:'ARS'});fb('Purchase',{value:CONFIG.precio,currency:'ARS'});}
     renderReport(j);
   }catch(e){
     $('errText').textContent='Recibimos tu pago, pero no pudimos mostrar tu reporte en este momento. Igual te va a llegar por email en los próximos minutos. Si no llega, escribinos a '+CONFIG.contacto+' con tu número de operación de Mercado Pago ('+paymentId+') y te lo enviamos.';
@@ -1022,6 +1054,7 @@ $('pdfBtn').onclick=async()=>{
         const keep=new URLSearchParams(location.search);keep.delete('r');const q=keep.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:''));
         ga('email_return');showResult();return;}
     }catch(e){}}
+  paso('01_Portada');
 })();
 
 // Si cambia el tema del sistema, se redibujan las ruedas con los colores nuevos

@@ -52,7 +52,7 @@ function plantilla({ email, previa, cuerpo, boton, link }) {
 <tr><td style="padding:26px 28px 6px 28px;font-size:16px;line-height:1.65;color:${GRIS};">${cuerpo}</td></tr>
 <tr><td style="padding:10px 28px 26px 28px;">
   <a href="${esc(link)}" style="display:inline-block;background:${ROJO};color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px;">${esc(boton)}</a>
-  <p style="margin:14px 0 0 0;font-size:13px;line-height:1.5;color:#7A8296;">Pago único · Llega por email y en PDF · Garantía de 7 días</p>
+  <p style="margin:14px 0 0 0;font-size:13px;line-height:1.5;color:#7A8296;">Pago único · Llega por email y en PDF · Si no te convence, te devolvemos el dinero</p>
 </td></tr>
 <tr><td style="padding:16px 28px 22px 28px;border-top:1px solid #DDE2EA;font-size:12px;line-height:1.6;color:#7A8296;">
   Recibís este email porque hiciste el test en <a href="${BASE_URL}" style="color:${AZUL};">astrotipo.com.ar</a>.
