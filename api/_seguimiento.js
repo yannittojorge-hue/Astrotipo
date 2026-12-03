@@ -12,8 +12,8 @@ import { BASE_URL, calcularCarta, PRECIO, PRECIO_REGULAR } from "./_lib.js";
 
 // Interruptor general: activado el 1/12/2026 con el OK de Jor a los dos textos.
 export const ACTIVO = true;
-// Tope por corrida: el plan gratis de Brevo permite 300 emails por día en total (Astrotipo + MiEneatipo); se dejan 30 de margen para los reportes de quienes compran.
-export const TOPE_DIARIO = 270;
+// Tope por corrida: el plan gratis de Brevo permite 300 emails por día en total (Astrotipo + MiEneatipo); se dejan 50 de margen para los reportes de quienes compran.
+export const TOPE_DIARIO = 250;
 // Tercer email: precio de lanzamiento ($6.000 en vez de $8.000). Sin fecha de cierre inventada: Jor decide cuándo sube.
 export const EMAIL3_ACTIVO = true;
 
