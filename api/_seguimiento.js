@@ -8,16 +8,16 @@
 //   ASTRO_ENVIO  fecha de ese último email
 // Si compra (ASTRO_COMPRO = SI) o se da de baja, no recibe nada más.
 import { createHash, createHmac } from "node:crypto";
-import { BASE_URL, calcularCarta } from "./_lib.js";
+import { BASE_URL, calcularCarta, PRECIO, PRECIO_REGULAR } from "./_lib.js";
 
 // Interruptor general: activado el 1/12/2026 con el OK de Jor a los dos textos.
 export const ACTIVO = true;
-// Tope por corrida: el plan gratis de Brevo permite 300 emails por día entre las dos páginas.
-export const TOPE_DIARIO = 120;
-// El tercer email (cierre) depende de la decisión de precio de lanzamiento.
-export const EMAIL3_ACTIVO = false;
+// Tope por corrida: el plan gratis de Brevo permite 300 emails por día entre las dos páginas (se deja margen para los reportes).
+export const TOPE_DIARIO = 200;
+// Tercer email: precio de lanzamiento ($6.000 en vez de $8.000). Sin fecha de cierre inventada: Jor decide cuándo sube.
+export const EMAIL3_ACTIVO = true;
 
-const AZUL = "#14213D", ROJO = "#B23A2C", GRIS = "#3A4256", FONDO = "#EDF0F4";
+const AZUL = "#161B33", ROJO = "#D8B46A", GRIS = "#3A4256", FONDO = "#EDF0F4";
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const emailNorm = e => String(e || "").trim().toLowerCase();
 
@@ -51,7 +51,7 @@ function plantilla({ email, previa, cuerpo, boton, link }) {
 <tr><td style="background:${AZUL};padding:18px 28px;font-family:Georgia,serif;font-size:20px;color:#ffffff;">Astrotipo</td></tr>
 <tr><td style="padding:26px 28px 6px 28px;font-size:16px;line-height:1.65;color:${GRIS};">${cuerpo}</td></tr>
 <tr><td style="padding:10px 28px 26px 28px;">
-  <a href="${esc(link)}" style="display:inline-block;background:${ROJO};color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px;">${esc(boton)}</a>
+  <a href="${esc(link)}" style="display:inline-block;background:${ROJO};color:#1A1A26;text-decoration:none;font-weight:bold;font-size:16px;padding:14px 26px;border-radius:999px;">${esc(boton)}</a>
   <p style="margin:14px 0 0 0;font-size:13px;line-height:1.5;color:#7A8296;">Pago único · Llega por email y en PDF · Si no te convence, te devolvemos el dinero</p>
 </td></tr>
 <tr><td style="padding:16px 28px 22px 28px;border-top:1px solid #DDE2EA;font-size:12px;line-height:1.6;color:#7A8296;">
@@ -107,7 +107,29 @@ export function armarEmail(paso, { email, nombre, link }) {
     };
   }
 
-  // paso 3: cierre (texto pendiente de la decisión de precio de lanzamiento)
+  if (paso === 3) {
+    const pesos = n => "$" + Number(n).toLocaleString("es-AR");
+    const precio = pesos(PRECIO), regular = PRECIO_REGULAR > PRECIO ? pesos(PRECIO_REGULAR) : null;
+    if (!regular) return null; // sin lanzamiento vigente no se manda
+    const cielo = c.sol ? `tu Sol en ${esc(c.sol)}${c.luna ? `, tu Luna en ${esc(c.luna)}` : ""}` : "tu carta natal";
+    const cartel = `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 18px 0;border:1px solid #E6D3A8;border-radius:12px;background:#FBF6EA;"><tr><td style="padding:14px 18px;">
+<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#9A7330;font-weight:bold;">Precio de lanzamiento</div>
+<div style="margin-top:4px;"><span style="font-size:18px;color:#8A8DA3;text-decoration:line-through;">${regular}</span>&nbsp;&nbsp;<span style="font-family:Georgia,serif;font-size:30px;color:${AZUL};">${precio}</span></div></td></tr></table>`;
+    return {
+      asunto: n ? `${n}, tu reporte sigue a precio de lanzamiento` : "Tu reporte sigue a precio de lanzamiento",
+      html: plantilla({
+        email, link: url, boton: `Ver mi reporte a ${precio}`,
+        previa: `Mientras dure el lanzamiento, tu reporte completo está a ${precio} en vez de ${regular}.`,
+        cuerpo: p(hola) +
+          p(`Tu mapa sigue guardado: ${cielo} y tu eneatipo ya están calculados y cruzados.`) +
+          p("Estamos en el lanzamiento de Astrotipo y, mientras dure, el reporte completo tiene un precio especial:") +
+          cartel +
+          p("Incluye tu eneatipo con ala e instinto, tus tres pilares (Sol, Luna y Ascendente), dónde se cruzan, todos tus planetas, tu camino de crecimiento y tus vínculos. Llega al instante, por email y en PDF.") +
+          p("Si querés aprovecharlo, el botón te lleva directo a tu resultado, sin repetir el test."),
+      }),
+    };
+  }
+
   return null;
 }
 

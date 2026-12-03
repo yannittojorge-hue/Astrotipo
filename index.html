@@ -51,6 +51,16 @@ body>*{position:relative;z-index:1}
 .trustrow b{color:var(--ink);font-size:.9rem}
 .trustrow i{font-style:normal;color:var(--accent);font-size:1.1rem}
 .paybar .btn{white-space:nowrap}
+.pline{display:flex;align-items:baseline;gap:8px}
+@media (max-width:430px){.pline{flex-direction:column;align-items:flex-start;gap:0}.pline s{font-size:.78rem}#priceSmall{display:none}.paybar .btn{padding:14px 18px}}
+.pline s,.paysheet .sum s{color:var(--muted);font-size:.9rem;font-weight:500}
+.paysheet .sum s{color:#8A8DA3}
+.launch{margin:4px 0 30px;padding:18px 20px;border-radius:16px;border:1px solid rgba(216,180,106,.45);background:linear-gradient(135deg,rgba(216,180,106,.16),rgba(216,180,106,.04));display:flex;flex-direction:column;gap:6px}
+.launch .label{color:var(--accent)}
+.launch p{display:flex;align-items:baseline;gap:12px;margin:0}
+.launch s{color:var(--muted);font-size:1.2rem}
+.launch b{font-family:var(--f-display);font-weight:400;font-size:2.2rem;line-height:1;color:var(--ink)}
+.launch small{color:var(--muted);font-size:.85rem}
 @media (max-width:560px){.trustrow{grid-template-columns:1fr;gap:8px}.trustrow div{display:grid;grid-template-columns:22px 1fr;column-gap:10px;row-gap:0;padding:10px 12px}.trustrow i{grid-row:span 2;align-self:center;text-align:center}.paybar .btn{padding:14px 20px}}
 
 *{box-sizing:border-box}
@@ -472,6 +482,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <span class="label">Lo que ya vemos</span>
       <p class="preview-text" id="rPreview"></p>
     </div>
+    <div class="launch" id="launch" hidden><span class="label">Precio de lanzamiento</span><p><s id="lOld"></s><b id="lNew"></b></p><small>Pago único</small></div>
     <div class="rsec">
       <span class="label">Se desbloquea con tu reporte</span>
       <div class="locks" id="rLocks"></div>
@@ -502,14 +513,14 @@ td .gen{font-size:.76rem;color:var(--muted)}
     <div class="spacer"></div>
   </div>
   <div class="paybar"><div class="wrap">
-    <div class="price"><b id="priceTxt"></b><small>Si no te convence, te lo devolvemos</small></div>
+    <div class="price"><span class="pline"><s id="priceOld" hidden></s><b id="priceTxt"></b></span><small id="priceSmall">Si no te convence, te lo devolvemos</small></div>
     <button class="btn" type="button" id="payBtn">Desbloquear mi reporte</button>
   </div>
   <div class="wrap"><p class="err payerr" id="payErr" hidden></p></div></div>
   <div class="paysheet" id="paySheet" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="box">
       <div class="top"><h3 id="payTitle">Desbloqueá tu reporte</h3><button class="x" type="button" id="payClose" aria-label="Cerrar">×</button></div>
-      <div class="sum"><span>Reporte Astrotipo completo</span><b id="paySum"></b></div>
+      <div class="sum"><span>Reporte Astrotipo completo</span><span><s id="paySumOld" hidden></s> <b id="paySum"></b></span></div>
       <p class="msg bad" id="payMsg" hidden></p>
       <div id="brickBox"></div>
       <p class="trust">Pago procesado por Mercado Pago. No guardamos los datos de tu tarjeta. Pago único, sin suscripciones. Si no te convence, te devolvemos el dinero.</p>
@@ -564,7 +575,8 @@ td .gen{font-size:.76rem;color:var(--muted)}
 /* ================= CONFIGURACIÓN ================= */
 // precio: solo lo que se muestra. El que se cobra está en api/_lib.js (PRECIO): cambiá los dos juntos.
 // ga4 y metaPixel: pegá los IDs cuando los tengas (vacíos = no se cargan).
-const CONFIG = { precio: 6000, ga4: "", metaPixel: "1108376231579501", contacto: "hola@astrotipo.com.ar" };
+// precioRegular: el precio después del lanzamiento (se muestra tachado). Cuando termine el lanzamiento: precio = precioRegular y precioRegular = 0.
+const CONFIG = { precio: 6000, precioRegular: 8000, ga4: "", metaPixel: "1108376231579501", contacto: "hola@astrotipo.com.ar" };
 
 /* ================= ANALÍTICA ================= */
 if (CONFIG.ga4) {
@@ -881,7 +893,7 @@ function showResult(notice){
   [['Tu eneatipo','Tipo ? · El ••••••••'],['Tu ala y tu instinto','Ala ? · ••••••'],['Tu cruce clave','Tu tipo × tu Luna'],['Tu tipo más compatible','Tipo ? · El ••••••']].forEach(([k,v])=>{
     const d=document.createElement('div');d.className='lock';d.innerHTML='<span class="label"></span><span class="v"><span aria-hidden="true"></span></span><span class="k">Bloqueado</span>';d.children[0].textContent=k;d.querySelector('.v span').textContent=v;locks.appendChild(d);});
   const scs=$('rScores');scs.innerHTML='';(S.s||[]).slice().sort((a,b)=>b-a).forEach(v=>{const r=document.createElement('div');r.className='sc';r.innerHTML='<span class="muted">Tipo ?</span><span class="track"><i></i></span><span class="n"></span>';r.querySelector('i').style.width=v+'%';r.children[2].textContent=v;scs.appendChild(r);});
-  $('priceTxt').textContent=money(CONFIG.precio);$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
+  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;if(lanz){$('priceOld').textContent=money(CONFIG.precioRegular);$('priceSmall').textContent='Precio de lanzamiento';$('lOld').textContent=money(CONFIG.precioRegular);$('lNew').textContent=money(CONFIG.precio);}$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
   show('sResult');
   paso('08_Resultado');
   if(once('view_paywall_'+S.u+S.t)){ga('view_paywall');fb('ViewContent',{content_name:'Reporte Astrotipo',value:CONFIG.precio,currency:'ARS'});}
@@ -935,7 +947,7 @@ async function abrirPagoIntegrado(){
   try{
     const [cfg]=await Promise.all([fetch('/api/mp_config').then(r=>r.json()),cargarSdkMp()]);
     if(!cfg||!cfg.publicKey)throw new Error('Falta la clave pública');
-    $('paySum').textContent=money(CONFIG.precio);mensajePago('');
+    $('paySum').textContent=money(CONFIG.precio);if(CONFIG.precioRegular>CONFIG.precio){$('paySumOld').hidden=false;$('paySumOld').textContent=money(CONFIG.precioRegular);}mensajePago('');
     $('paySheet').hidden=false;document.body.style.overflow='hidden';
     await montarBrick(cfg.publicKey);
     btn.disabled=false;btn.textContent='Desbloquear mi reporte';

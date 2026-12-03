@@ -7,6 +7,8 @@ import * as Astronomy from "astronomy-engine";
 // El precio lo fija el servidor. Si lo cambiás, cambialo también en index.html
 // (CONFIG.precio), que es solo lo que se muestra en pantalla.
 export const PRECIO = 6000;
+// Precio regular (se muestra tachado mientras dure el lanzamiento). Al terminar el lanzamiento: PRECIO = 8000 y PRECIO_REGULAR = 0.
+export const PRECIO_REGULAR = 8000;
 
 export const BASE_URL = process.env.BASE_URL || "https://www.astrotipo.com.ar";
 
