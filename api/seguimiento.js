@@ -28,14 +28,24 @@ export default async function handler(req, res) {
   const hoy = hoyAR();
 
   try {
-    const contactos = (await contactosDeLaLista(apiKey, listId))
+    const todos = await contactosDeLaLista(apiKey, listId);
+    // Foto de cómo va la secuencia: último email recibido por cada contacto, compras y bajas
+    const estado = { total: todos.length, bajas: 0, compraron: 0, ultimoEmail: {} };
+    for (const c of todos) {
+      const a = c.attributes || {};
+      if (c.emailBlacklisted) estado.bajas++;
+      if (String(a.ASTRO_COMPRO || "").toUpperCase() === "SI") estado.compraron++;
+      const k = String(Number(a.ASTRO_PASO) || 0);
+      estado.ultimoEmail[k] = (estado.ultimoEmail[k] || 0) + 1;
+    }
+    const contactos = todos
       .filter(c => !c.emailBlacklisted)
       .map(c => ({ email: c.email, attrs: c.attributes || {}, paso: siguientePaso(c.attributes, hoy) }))
       .filter(c => c.paso > 0)
       // Primero los más recientes: son los que más chances tienen de comprar
       .sort((a, b) => String(b.attrs.ASTRO_FECHA || "").localeCompare(String(a.attrs.ASTRO_FECHA || "")));
 
-    const resumen = { hoy, enviar, pendientes: contactos.length, porPaso: {}, enviados: 0, errores: 0 };
+    const resumen = { hoy, enviar, pendientes: contactos.length, porPaso: {}, enviados: 0, errores: 0, estado };
     for (const c of contactos) resumen.porPaso[c.paso] = (resumen.porPaso[c.paso] || 0) + 1;
     if (!enviar) return res.status(200).json(resumen);
 
