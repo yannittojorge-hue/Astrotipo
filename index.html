@@ -76,6 +76,8 @@ body>*{position:relative;z-index:1}
 .offer{display:inline-block;align-self:flex-start;background:#C2412D;color:#FFF6EE;font-weight:700;font-size:.82rem;letter-spacing:.02em;border-radius:999px;padding:6px 12px;margin:0 0 4px}
 .offer.sheet{margin:0 0 10px}
 .mainres + .rsec .sky3{border-bottom:0}
+.mainres + .rsec .deg{display:none}
+@media (max-width:520px){#sResult .res-head{margin-bottom:18px;gap:6px}.mainres{padding:18px 18px 20px;gap:6px;margin-top:0}.mr-type{font-size:2rem}.mr-note{font-size:.93rem;margin-top:2px}.mr-rare{font-size:.85rem;margin-bottom:6px}}
 .preview-more{margin:.4em 0 0;font-family:var(--f-display);font-size:1.22rem;line-height:1.55;max-width:36em}
 .preview-cut{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
 .preview-cut::before{content:"🔒 "}
@@ -485,7 +487,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
 <main id="sResult" hidden>
   <div class="wrap narrow screen">
     <div class="res-head">
-      <span class="label">Tu adelanto</span>
+      <span class="label">Tu resultado</span>
       <h2 id="rTitle"></h2>
       <div class="datarow" id="rData"></div>
       <p class="notice" id="rNotice" hidden></p>
@@ -898,7 +900,7 @@ function fallbackPreview(ch){const st=SIGNTXT[ch.puntos.Sol.i],lu=SIGNTXT[ch.pun
 function showResult(notice){
   const ch=perfilCarta();
   $('rTitle').textContent=S.n+', tu mapa está listo';
-  $('rData').innerHTML='';birthLine().forEach(t=>{const s=document.createElement('span');s.textContent=t;$('rData').appendChild(s);});
+  $('rData').innerHTML='';birthLine().filter(t=>!/°/.test(t)).forEach(t=>{const s=document.createElement('span');s.textContent=t;$('rData').appendChild(s);});
   $('rNotice').hidden=!notice;if(notice)$('rNotice').textContent=notice;
   const sky=$('rSky');sky.innerHTML='';
   const cell=(lbl,p,alt,note)=>{const d=document.createElement('div');d.innerHTML='<span class="label"></span><span class="sg"></span><span class="deg"></span>';d.children[0].textContent=lbl;
