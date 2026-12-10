@@ -63,6 +63,23 @@ body>*{position:relative;z-index:1}
 .launch small{color:var(--muted);font-size:.85rem}
 @media (max-width:560px){.trustrow{grid-template-columns:1fr;gap:8px}.trustrow div{display:grid;grid-template-columns:22px 1fr;column-gap:10px;row-gap:0;padding:10px 12px}.trustrow i{grid-row:span 2;align-self:center;text-align:center}.paybar .btn{padding:14px 20px}}
 
+/* Resultado principal bloqueado (pantalla de pago) */
+.mainres{border:1px solid rgba(216,180,106,.45);border-radius:18px;padding:22px 22px 24px;margin:4px 0 30px;background:linear-gradient(160deg,rgba(216,180,106,.14),rgba(216,180,106,.03) 60%);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.mainres .label{color:var(--accent)}
+.mr-type{font-family:var(--f-display);font-size:2.3rem;line-height:1.1;margin:0;display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline}
+.mr-type b{font-weight:400;color:var(--accent)}
+.blur{filter:blur(7px);user-select:none;pointer-events:none}
+.mr-sub{margin:0;font-size:1.05rem;color:var(--muted)}
+.mr-note{margin:6px 0 0;font-size:.98rem}
+.mr-rare{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.preview-wrap{position:relative}
+.offer{display:inline-block;align-self:flex-start;background:#C2412D;color:#FFF6EE;font-weight:700;font-size:.82rem;letter-spacing:.02em;border-radius:999px;padding:6px 12px;margin:0 0 4px}
+.offer.sheet{margin:0 0 10px}
+.mainres + .rsec .sky3{border-bottom:0}
+.preview-more{margin:.4em 0 0;font-family:var(--f-display);font-size:1.22rem;line-height:1.55;max-width:36em}
+.preview-cut{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.preview-cut::before{content:"🔒 "}
+
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(1000px 640px at 78% 6%,#2B3364 0%,rgba(43,51,100,0) 70%) no-repeat,var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -196,7 +213,7 @@ select:disabled{opacity:.45}
 .sky3 .sg{font-family:var(--f-display);font-size:1.55rem;line-height:1.1;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .sky3 .sg .sym{font-size:1.1rem;color:var(--accent)}
 .sky3 .deg{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-@media (max-width:520px){.sky3{grid-template-columns:1fr}.sky3 > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.sky3 > div{padding:14px 0}}
+@media (max-width:520px){.sky3 > div{padding:14px 8px 14px 0}.sky3 > div + div{padding-left:10px}.sky3 .sg{font-size:1.12rem;gap:5px}.sky3 .sg .sym{font-size:.9rem}.sky3 .deg{font-size:.72rem}}
 .elems{display:flex;flex-direction:column;gap:10px;margin-top:6px}
 .el{display:grid;grid-template-columns:70px 1fr 44px;gap:12px;align-items:center;font-size:.9rem}
 .track{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
@@ -473,16 +490,25 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <div class="datarow" id="rData"></div>
       <p class="notice" id="rNotice" hidden></p>
     </div>
-    <div class="sky3" id="rSky"></div>
+    <div class="mainres">
+      <span class="label">Tu eneatipo</span>
+      <p class="mr-type">Tipo <b>?</b> <span class="blur" aria-hidden="true">El ••••••••••</span></p>
+      <p class="mr-sub"><span class="blur" aria-hidden="true">Ala • · Instinto ••••••</span></p>
+      <p class="mr-note" id="rLead"></p>
+      <p class="mr-rare" id="rRare"></p>
+      <p class="offer" id="mrOffer" hidden></p>
+      <button class="btn" type="button" id="mrBtn">Ver cuál es mi tipo</button>
+    </div>
     <div class="rsec first">
-      <span class="label">Tu balance de elementos</span>
-      <div class="elems" id="rElems"></div>
+      <span class="label">Tu cielo</span>
+      <div class="sky3" id="rSky"></div>
     </div>
     <div class="rsec">
       <span class="label">Lo que ya vemos</span>
-      <p class="preview-text" id="rPreview"></p>
+      <div class="preview-wrap"><p class="preview-text" id="rPreview"></p><p class="preview-more" id="rMore" hidden><span class="blur" id="rMoreTxt" aria-hidden="true"></span></p><span class="preview-cut" id="rCut" hidden>Sigue en tu reporte completo</span></div>
     </div>
-    <div class="launch" id="launch" hidden><span class="label">Precio de lanzamiento</span><p><s id="lOld"></s><b id="lNew"></b></p><small>Pago único</small></div>
+    <div class="elems" id="rElems" hidden></div>
+    <div class="launch" id="launch" hidden><span class="offer" id="lOffer"></span><span class="label">Precio de lanzamiento</span><p><s id="lOld"></s><b id="lNew"></b></p><small>Pago único</small></div>
     <div class="rsec">
       <span class="label">Se desbloquea con tu reporte</span>
       <div class="locks" id="rLocks"></div>
@@ -519,7 +545,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
   <div class="wrap"><p class="err payerr" id="payErr" hidden></p></div></div>
   <div class="paysheet" id="paySheet" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="box">
-      <div class="top"><h3 id="payTitle">Desbloqueá tu reporte</h3><button class="x" type="button" id="payClose" aria-label="Cerrar">×</button></div>
+      <p class="offer sheet" id="payOffer" hidden></p><div class="top"><h3 id="payTitle">Desbloqueá tu reporte</h3><button class="x" type="button" id="payClose" aria-label="Cerrar">×</button></div>
       <div class="sum"><span>Reporte Astrotipo completo</span><span><s id="paySumOld" hidden></s> <b id="paySum"></b></span></div>
       <p class="msg bad" id="payMsg" hidden></p>
       <div id="brickBox"></div>
@@ -860,18 +886,18 @@ $('emailForm').addEventListener('submit',e=>{e.preventDefault();const n=$('uName
   const r=b64url({n:S.n,t:S.t,w:S.w,i:S.i,s:S.s,u:S.u,h:S.h,la:S.la,lo:S.lo,c:S.c,d:S.d,hm:S.hm});
   fetch('/api/save_lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:S.e,nombre:S.n,r})}).catch(()=>{});
   ga('generate_lead');fb('Lead');paso('07_Email');
-  runLoading(['Ubicando el cielo de tu nacimiento','Calculando Sol, Luna y planetas','Comparando los 9 eneatipos','Detectando tu ala y tu instinto','Cruzando tu carta con tu eneatipo'],'Armando tu mapa',showResult);});
+  runLoading(['Ubicando el cielo del '+(S.d||'día de tu nacimiento')+(S.c?' en '+S.c:''),'Calculando Sol, Luna y planetas','Analizando tus '+QUIZ.length+' respuestas','Comparando los 9 eneatipos','Detectando tu ala y tu instinto','Cruzando tu eneatipo con tu carta natal'],'Armando tu mapa',showResult,700);});
 
-function runLoading(steps,title,done){show('sLoading');$('loadTitle').textContent=title;const svg=$('loadSvg');svg.innerHTML='';drawEnneagram(svg,92,null,palette(),{cls:'draw',sw:1.4,dots:false});
+function runLoading(steps,title,done,ms){ms=ms||450;show('sLoading');$('loadTitle').textContent=title;const svg=$('loadSvg');svg.innerHTML='';drawEnneagram(svg,92,null,palette(),{cls:'draw',sw:1.4,dots:false});
   const ul=$('ticks');ul.innerHTML='';steps.forEach(s=>{const li=document.createElement('li');li.textContent=s;ul.appendChild(li);});
-  const lis=[...ul.children];lis.forEach((l,i)=>setTimeout(()=>l.classList.add('done'),450*(i+1)));if(done)setTimeout(done,450*lis.length+500);}
+  const lis=[...ul.children];lis.forEach((l,i)=>setTimeout(()=>l.classList.add('done'),ms*(i+1)));if(done)setTimeout(done,ms*lis.length+500);}
 
 /* ================= ADELANTO + PAGO ================= */
 function fallbackPreview(ch){const st=SIGNTXT[ch.puntos.Sol.i],lu=SIGNTXT[ch.puntos.Luna.i],ctr=CENTRO[S.t];
   return 'Tu Sol en '+ch.puntos.Sol.signo+' habla de '+st.sol+'. Con la Luna en '+(ch.lunaAlt?ch.lunaAlt.join(' o '):ch.puntos.Luna.signo)+', '+lu.luna+'. En tu carta predomina el elemento '+ELEM[ch.dom]+'. '+CTRTXT[ctr][ch.dom];}
 function showResult(notice){
   const ch=perfilCarta();
-  $('rTitle').textContent=S.n+', este es tu cielo';
+  $('rTitle').textContent=S.n+', tu mapa está listo';
   $('rData').innerHTML='';birthLine().forEach(t=>{const s=document.createElement('span');s.textContent=t;$('rData').appendChild(s);});
   $('rNotice').hidden=!notice;if(notice)$('rNotice').textContent=notice;
   const sky=$('rSky');sky.innerHTML='';
@@ -882,18 +908,25 @@ function showResult(notice){
   const el=$('rElems');el.innerHTML='';ch.elementos.forEach((v,i)=>{const r=document.createElement('div');r.className='el'+(i===ch.dom?' top':'');r.innerHTML='<span></span><span class="track"><i></i></span><span class="pct"></span>';r.children[0].textContent=ELEM[i];r.querySelector('i').style.width=v+'%';r.children[2].textContent=v+'%';el.appendChild(r);});
   // Adelanto escrito por la IA (con texto de respaldo)
   const pv=$('rPreview');const cacheKey='adelanto_'+S.t+S.w+S.i+S.u;const cached=store.get(cacheKey,null);
-  if(cached){pv.textContent=cached;pv.classList.remove('wait');}
+  const cortar=txt=>{const fr=String(txt).match(/[^.!?]+[.!?]+/g)||[String(txt)];const vis=fr.slice(0,2).join('').trim(),rest=fr.slice(2).join('').trim();pv.textContent=vis+(rest?' …':'');$('rMore').hidden=!rest;$('rCut').hidden=!rest;$('rMoreTxt').textContent=rest;};
+  if(cached){cortar(cached);pv.classList.remove('wait');}
   else{pv.textContent='Escribiendo tu adelanto…';pv.classList.add('wait');
     const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),22000);
     fetch('/api/adelanto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token()}),signal:ctrl.signal})
-      .then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j.adelanto)throw 0;pv.textContent=j.adelanto;store.set(cacheKey,j.adelanto);})
-      .catch(()=>{pv.textContent=fallbackPreview(ch);}).finally(()=>{clearTimeout(to);pv.classList.remove('wait');});}
+      .then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(!j.adelanto)throw 0;cortar(j.adelanto);store.set(cacheKey,j.adelanto);})
+      .catch(()=>{cortar(fallbackPreview(ch));}).finally(()=>{clearTimeout(to);pv.classList.remove('wait');});}
+  const ord=(S.s||[]).slice().sort((a,b)=>b-a),gap=(ord[0]||0)-(ord[1]||0);
+  $('rLead').textContent=gap>=13?'Encontramos un tipo dominante claro, con ventaja sobre los otros 8.':'Tus dos tipos más altos quedaron muy parejos: el reporte define cuál es el tuyo y por qué.';
+  const lunaTxt=ch.lunaAlt?ch.lunaAlt.join(' o '):ch.puntos.Luna.signo;
+  $('rRare').textContent='Tu combinación de eneatipo y Luna en '+lunaTxt+' es una de las 108 posibles.';
+  $('mrBtn').onclick=()=>$('payBtn').click();
   const locks=$('rLocks');locks.innerHTML='';
   // El resultado real nunca se escribe en esta pantalla: solo un relleno borroso
-  [['Tu eneatipo','Tipo ? · El ••••••••'],['Tu ala y tu instinto','Ala ? · ••••••'],['Tu cruce clave','Tu tipo × tu Luna'],['Tu tipo más compatible','Tipo ? · El ••••••']].forEach(([k,v])=>{
+  [['Tu miedo básico','Lo que más evitás es ••••••••'],['Tu Luna en '+lunaTxt+' × tu tipo','El choque que explica ••••••'],['Tu ala y tu instinto','Ala ? · ••••••'],['Con quién te llevás mejor','Tipo ? · El ••••••']].forEach(([k,v])=>{
     const d=document.createElement('div');d.className='lock';d.innerHTML='<span class="label"></span><span class="v"><span aria-hidden="true"></span></span><span class="k">Bloqueado</span>';d.children[0].textContent=k;d.querySelector('.v span').textContent=v;locks.appendChild(d);});
   const scs=$('rScores');scs.innerHTML='';(S.s||[]).slice().sort((a,b)=>b-a).forEach(v=>{const r=document.createElement('div');r.className='sc';r.innerHTML='<span class="muted">Tipo ?</span><span class="track"><i></i></span><span class="n"></span>';r.querySelector('i').style.width=v+'%';r.children[2].textContent=v;scs.appendChild(r);});
-  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;if(lanz){$('priceOld').textContent=money(CONFIG.precioRegular);$('priceSmall').textContent='Precio de lanzamiento';$('lOld').textContent=money(CONFIG.precioRegular);$('lNew').textContent=money(CONFIG.precio);}$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
+  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;const ofTxt='🔥 '+Math.round((1-CONFIG.precio/CONFIG.precioRegular)*100)+'% OFF — Oferta por tiempo limitado';['lOffer','mrOffer','payOffer'].forEach(id=>{$(id).textContent=ofTxt;$(id).hidden=!lanz;});
+  if(lanz){$('priceOld').textContent=money(CONFIG.precioRegular);$('priceSmall').textContent='Precio de lanzamiento';$('lOld').textContent=money(CONFIG.precioRegular);$('lNew').textContent=money(CONFIG.precio);}$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
   show('sResult');
   paso('08_Resultado');
   if(once('view_paywall_'+S.u+S.t)){ga('view_paywall');fb('ViewContent',{content_name:'Reporte Astrotipo',value:CONFIG.precio,currency:'ARS'});}
