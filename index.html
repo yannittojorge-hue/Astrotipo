@@ -73,6 +73,10 @@ body>*{position:relative;z-index:1}
 .mr-note{margin:6px 0 0;font-size:.98rem}
 .mr-rare{margin:0 0 10px;font-size:.9rem;color:var(--muted)}
 .preview-wrap{position:relative}
+.paysheet .promise{margin:2px 0 10px;font-size:.95rem;line-height:1.45;color:#3C4060}
+.paysheet .promise b{color:#1E2442}
+.stay{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:.92rem;line-height:1.45}
+.stay b{color:var(--accent)}
 .offer{display:inline-block;align-self:flex-start;background:#C2412D;color:#FFF6EE;font-weight:700;font-size:.82rem;letter-spacing:.02em;border-radius:999px;padding:6px 12px;margin:0 0 4px}
 .offer.sheet{margin:0 0 10px}
 .mainres + .rsec .sky3{border-bottom:0}
@@ -492,6 +496,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <div class="datarow" id="rData"></div>
       <p class="notice" id="rNotice" hidden></p>
     </div>
+    <div class="stay" id="rStay" hidden><b>Tu resultado queda guardado.</b> Te mandamos el link por email para que lo abras cuando quieras. Y si el reporte no te convence, te devolvemos el dinero.</div>
     <div class="mainres">
       <span class="label">Tu eneatipo</span>
       <p class="mr-type">Tipo <b>?</b> <span class="blur" aria-hidden="true">El ••••••••••</span></p>
@@ -548,6 +553,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
   <div class="paysheet" id="paySheet" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="box">
       <p class="offer sheet" id="payOffer" hidden></p><div class="top"><h3 id="payTitle">Desbloqueá tu reporte</h3><button class="x" type="button" id="payClose" aria-label="Cerrar">×</button></div>
+      <p class="promise" id="payPromise"></p>
       <div class="sum"><span>Reporte Astrotipo completo</span><span><s id="paySumOld" hidden></s> <b id="paySum"></b></span></div>
       <p class="msg bad" id="payMsg" hidden></p>
       <div id="brickBox"></div>
@@ -922,6 +928,8 @@ function showResult(notice){
   const lunaTxt=ch.lunaAlt?ch.lunaAlt.join(' o '):ch.puntos.Luna.signo;
   $('rRare').textContent='Tu combinación de eneatipo y Luna en '+lunaTxt+' es una de las 108 posibles.';
   $('mrBtn').onclick=()=>$('payBtn').click();
+  $('payTitle').textContent=S.n?S.n+', tu mapa te está esperando':'Tu mapa te está esperando';
+  $('payPromise').innerHTML='';{const b=document.createElement('b');b.textContent='Apenas se apruebe el pago';$('payPromise').append(b,' vas a leer, en esta misma pantalla, tu eneatipo, tu miedo básico y el choque entre tu tipo y tu Luna en '+lunaTxt+'.');}
   const locks=$('rLocks');locks.innerHTML='';
   // El resultado real nunca se escribe en esta pantalla: solo un relleno borroso
   [['Tu miedo básico','Lo que más evitás es ••••••••'],['Tu Luna en '+lunaTxt+' × tu tipo','El choque que explica ••••••'],['Tu ala y tu instinto','Ala ? · ••••••'],['Con quién te llevás mejor','Tipo ? · El ••••••']].forEach(([k,v])=>{
@@ -989,7 +997,7 @@ async function abrirPagoIntegrado(){
   }catch(e){console.error(e);await cerrarPago();irAMercadoPago(true);} // si algo falla, sigue el pago de siempre
 }
 $('payBtn').onclick=()=>PAGO_NUEVO?abrirPagoIntegrado():irAMercadoPago();
-$('payClose').onclick=()=>cerrarPago();
+$('payClose').onclick=()=>{cerrarPago();$('rStay').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
 $('payRedirect').onclick=async()=>{await cerrarPago();irAMercadoPago(true);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('paySheet').hidden)cerrarPago();});
 
