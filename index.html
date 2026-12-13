@@ -967,10 +967,10 @@ async function montarBrick(publicKey){
     initialization:Object.assign({amount:CONFIG.precio,payer:{email:S.e||''}},prefId?{preferenceId:prefId}:{}),
     customization:{paymentMethods:Object.assign({creditCard:'all',debitCard:'all'},prefId?{mercadoPago:'all'}:{}),visual:{style:{theme:'default'}}},
     callbacks:{
-      onReady:()=>{},
-      onError:e=>{console.error('Payment Brick',e);},
+      onReady:()=>{paso('09a_FormListo');},
+      onError:e=>{console.error('Payment Brick',e);paso('09d_ErrorForm');},
       onSubmit:({selectedPaymentMethod,formData})=>new Promise(async(resolve,reject)=>{
-        mensajePago('');
+        mensajePago('');paso(selectedPaymentMethod==='wallet_purchase'?'09b_EnviaCuentaMP':'09b_EnviaTarjeta');
         if(selectedPaymentMethod==='wallet_purchase'){resolve();return;} // Mercado Pago sigue en su app o página y vuelve acá
         try{
           const r=await fetch('/api/mp_pay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token(),formData})});
@@ -979,7 +979,7 @@ async function montarBrick(publicKey){
           if(j.status==='approved'){resolve();await cerrarPago();entregarReporte(String(j.id));return;}
           if(j.status==='in_process'||j.status==='pending'){resolve();await cerrarPago();showResult('Tu pago quedó en revisión en Mercado Pago. Apenas se apruebe, te llega el reporte por email.');return;}
           throw new Error(j.mensaje||'El pago fue rechazado. Probá con otra tarjeta o con tu cuenta de Mercado Pago.');
-        }catch(e){mensajePago(e.message);reject();}
+        }catch(e){paso('09c_Rechazado');mensajePago(e.message);reject();}
       })
     }
   });
@@ -997,7 +997,7 @@ async function abrirPagoIntegrado(){
   }catch(e){console.error(e);await cerrarPago();irAMercadoPago(true);} // si algo falla, sigue el pago de siempre
 }
 $('payBtn').onclick=()=>PAGO_NUEVO?abrirPagoIntegrado():irAMercadoPago();
-$('payClose').onclick=()=>{cerrarPago();$('rStay').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
+$('payClose').onclick=()=>{paso('09e_CierraSinPagar');cerrarPago();$('rStay').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
 $('payRedirect').onclick=async()=>{await cerrarPago();irAMercadoPago(true);};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('paySheet').hidden)cerrarPago();});
 
