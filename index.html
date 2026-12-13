@@ -13,14 +13,14 @@
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Symbols:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Nunito+Sans:wght@400;600;700&family=Caveat:wght@500;600&family=Noto+Sans+Symbols:wght@400&display=swap">
 <style>
 /* Layout: almanaque de una columna; texto a la izquierda, la rueda (zodíaco + eneagrama) como único gesto fuerte */
 :root{
   /* Noche estrellada: azul noche sereno, texto crema y dorado suave (un solo tema, siempre oscuro) */
   --paper:#161B33; --surface:#1E2442; --ink:#F1ECE2; --muted:#B3B2C6; --line:#2F3657; --accent:#D8B46A; --accent-ink:#1A1A26; --soft:#262D50;
-  --f-display:"DM Serif Display",Georgia,serif;
-  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-display:"Fraunces",Georgia,serif;
+  --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-sym:"Noto Sans Symbols","Segoe UI Symbol","Apple Symbols",sans-serif;
   --r:10px;
   color-scheme:dark;
@@ -41,7 +41,7 @@ body>*{position:relative;z-index:1}
 .proof b{color:var(--ink);font-weight:600}
 /* Aliento durante el test */
 .cheer{display:flex;gap:10px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:-18px 0 22px;font-size:.92rem;animation:cheerIn .35s ease}
-.cheer::before{content:"✦";color:var(--accent)}
+.cheer::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
 @keyframes cheerIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .part2{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:22px;font-size:.95rem}
 .part2 b{color:var(--accent)}
@@ -84,7 +84,18 @@ body>*{position:relative;z-index:1}
 @media (max-width:520px){#sResult .res-head{margin-bottom:18px;gap:6px}.mainres{padding:18px 18px 20px;gap:6px;margin-top:0}.mr-type{font-size:2rem}.mr-note{font-size:.93rem;margin-top:2px}.mr-rare{font-size:.85rem;margin-bottom:6px}}
 .preview-more{margin:.4em 0 0;font-family:var(--f-display);font-size:1.22rem;line-height:1.55;max-width:36em}
 .preview-cut{display:inline-block;margin-top:10px;font-size:.82rem;font-weight:600;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
-.preview-cut::before{content:"🔒 "}
+.preview-cut{display:inline-flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-family:"Caveat",cursive;font-size:1.3rem;font-weight:600}
+
+/* Trazos a mano */
+.ico{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.trustrow i .ico{width:22px;height:22px}
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.method > div{border-top:1px solid var(--line);padding-top:14px}
+.method h3{font-size:1.15rem;margin:0 0 6px}
+.method p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.55}
+.method .n{font-family:"Caveat",cursive;font-size:1.6rem;color:var(--accent);line-height:1}
+.madein{margin-top:22px;font-size:.95rem;color:var(--muted)}
+@media (max-width:760px){.method{grid-template-columns:1fr}}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -99,7 +110,7 @@ h2{font-size:clamp(1.7rem,4vw,2.3rem)}
 h3{font-size:1.35rem}
 p{margin:0}
 .num{font-variant-numeric:tabular-nums}
-.label{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.label{font-family:"Caveat",cursive;font-size:1.4rem;line-height:1.1;color:var(--accent);font-weight:500;display:inline-block;transform:rotate(-1.5deg);transform-origin:left center}
 .sym{font-family:var(--f-sym)}
 .muted{color:var(--muted)}
 a{color:inherit}
@@ -315,12 +326,12 @@ td .gen{font-size:.76rem;color:var(--muted)}
   <div class="wrap">
     <div class="hero">
       <div class="hero-copy">
-        <span class="label">Eneagrama · Carta natal</span>
-        <h1>Lo que el cielo marcó y lo que te mueve por dentro, en un solo mapa.</h1>
-        <p class="lead">Un test de Eneagrama de 31 situaciones cotidianas y tu carta natal calculada con tu fecha, hora y lugar de nacimiento. Juntos explican cosas que por separado no alcanzan.</p>
+        <span class="label">Eneagrama + carta natal</span>
+        <h1>Descubrí por qué sos como sos.</h1>
+        <p class="lead">Respondés 31 situaciones de todos los días, cargás cuándo y dónde naciste, y te armamos un reporte que junta tu eneatipo con tu carta natal. Lleva unos 10 minutos.</p>
         <div><button class="btn" type="button" data-go="quiz">Empezar el test</button></div>
         <div class="facts"><span>8 a 10 minutos</span><span>Desde el celular</span><span>Sin crear cuenta</span></div>
-        <div class="proof"><span class="stars" aria-hidden="true">✦✦✦✦✦</span><span>Más de <b>500 personas</b> ya descubrieron su mapa</span></div>
+        <div class="proof"><span>Más de <b>500 personas</b> ya hicieron su test</span></div>
       </div>
       <div class="hero-wheel">
         <svg class="wheel" id="heroWheel" viewBox="-185 -185 370 370" role="img" aria-label="Rueda zodiacal con el cielo de hoy y el símbolo del Eneagrama en el centro"></svg>
@@ -331,22 +342,22 @@ td .gen{font-size:.76rem;color:var(--muted)}
 
   <section class="block"><div class="wrap">
     <div class="block-head">
-      <span class="label">Por qué los dos</span>
-      <h2>Uno explica cómo sos. El otro, por qué.</h2>
+      <span class="label">Por qué los dos juntos</span>
+      <h2>Cada uno cuenta una parte de la historia</h2>
     </div>
     <div class="two">
-      <div class="col"><h3>Tu carta natal</h3><p>Muestra tu temperamento: cómo sentís, cómo te mostrás, a qué ritmo hacés las cosas. Sale de la posición exacta del Sol, la Luna y los planetas en el momento y el lugar en que naciste.</p></div>
+      <div class="col"><h3>Tu carta natal</h3><p>Habla de tu temperamento: cómo sentís, cómo te mostrás y a qué ritmo hacés las cosas. Se calcula con la posición del Sol, la Luna y los planetas el día, la hora y en la ciudad donde naciste.</p></div>
       <div class="x" aria-hidden="true">×</div>
-      <div class="col"><h3>Tu eneatipo</h3><p>Muestra tu motivación de fondo: lo que buscás sin darte cuenta y lo que más temés perder. Sale de cómo reaccionás en situaciones concretas, no de tu fecha.</p></div>
+      <div class="col"><h3>Tu eneatipo</h3><p>Habla de lo que te mueve: lo que buscás sin darte cuenta y lo que más te cuesta perder. Sale de cómo reaccionás en situaciones concretas, no de tu fecha de nacimiento.</p></div>
     </div>
-    <div class="cross"><p>Una Luna en Aries reacciona rápido. Pero no es lo mismo si esa reacción protege tu seguridad, tu imagen o tu libertad. Eso lo dice el eneatipo.</p></div>
+    <div class="cross"><p>Un ejemplo: dos personas con Luna en Aries reaccionan rápido. Pero una salta para cuidar su seguridad y la otra para cuidar su libertad. Esa diferencia la marca el eneatipo.</p></div>
   </div></section>
 
   <section class="block"><div class="wrap">
     <div class="block-head">
       <span class="label">Tu reporte</span>
       <h2>Lo que vas a recibir</h2>
-      <p class="muted">Al terminar ves tu cielo y un adelanto. El reporte completo se desbloquea después.</p>
+      <p class="muted">Al terminar el test ves tu cielo y un adelanto. El reporte completo lo desbloqueás después, si te interesa.</p>
     </div>
     <ul class="includes">
       <li><b>Tu eneatipo, tu ala y tu instinto</b><span>Con tu puntaje en los 9 tipos.</span></li>
@@ -374,12 +385,13 @@ td .gen{font-size:.76rem;color:var(--muted)}
   </div></section>
 
   <section class="block"><div class="wrap">
-    <div class="block-head"><span class="label">Cómo funciona</span><h2>Tres pasos</h2></div>
-    <ol class="steps">
-      <li><h3>Respondés 31 situaciones</h3><p>Para cada una elegís la reacción que más se parece a la tuya.</p></li>
-      <li><h3>Cargás tu nacimiento</h3><p>Fecha, lugar y, si la sabés, la hora. Con eso calculamos tu carta.</p></li>
-      <li><h3>Ves tu cielo y tu adelanto</h3><p>El reporte completo se desbloquea después y también te llega por email.</p></li>
-    </ol>
+    <div class="block-head"><span class="label">Cómo armamos tu reporte</span><h2>Nada de textos de horóscopo</h2></div>
+    <div class="method">
+      <div><span class="n">1</span><h3>Tu test</h3><p>Son 31 situaciones basadas en el modelo de Eneagrama de Riso y Hudson. Cada reacción que elegís suma puntos a uno de los 9 tipos. De ahí salen tu tipo, tu ala y tu instinto.</p></div>
+      <div><span class="n">2</span><h3>Tu carta</h3><p>Calculamos dónde estaban el Sol, la Luna y cada planeta en el momento en que naciste, con efemérides astronómicas, las mismas tablas que usan los astrónomos.</p></div>
+      <div><span class="n">3</span><h3>El cruce</h3><p>Con esas dos cosas se escribe un reporte solo para vos. No es el texto de tu signo copiado: cambia según tu combinación, y solo entre tipo y Luna hay 108 posibles.</p></div>
+    </div>
+    <p class="madein">Hecho en Argentina. Si tenés alguna duda, escribinos a hola@astrotipo.com.ar.</p>
   </div></section>
 
   <section class="block"><div class="wrap">
@@ -395,12 +407,12 @@ td .gen{font-size:.76rem;color:var(--muted)}
   </div></section>
 
   <section class="block"><div class="wrap final">
-    <h2>¿Qué dice tu cielo de tu carácter?</h2>
+    <h2>¿Arrancamos? Son 10 minutos.</h2>
     <button class="btn" type="button" data-go="quiz">Empezar el test</button>
   </div></section>
 
   <footer><div class="wrap">
-    <span>© 2026 Astrotipo · Pagos procesados por Mercado Pago</span>
+    <span>© 2026 Astrotipo · Hecho en Argentina · hola@astrotipo.com.ar · Pagos procesados por Mercado Pago</span>
     <span>Datos de ciudades: GeoNames (CC BY 4.0) · Posiciones planetarias: Astronomy Engine</span>
   </div></footer>
 </main>
@@ -512,7 +524,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
     </div>
     <div class="rsec">
       <span class="label">Lo que ya vemos</span>
-      <div class="preview-wrap"><p class="preview-text" id="rPreview"></p><p class="preview-more" id="rMore" hidden><span class="blur" id="rMoreTxt" aria-hidden="true"></span></p><span class="preview-cut" id="rCut" hidden>Sigue en tu reporte completo</span></div>
+      <div class="preview-wrap"><p class="preview-text" id="rPreview"></p><p class="preview-more" id="rMore" hidden><span class="blur" id="rMoreTxt" aria-hidden="true"></span></p><span class="preview-cut" id="rCut" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 10.6V8.1c0-2.7 2-4.8 4.7-4.8s4.8 2.1 4.8 4.8v2.5M5.6 10.7c4.3-.3 8.6-.3 12.9 0 .5 0 .8.4.8.9l-.2 7.3c0 .5-.4.9-.9.9-4.2.3-8.2.3-12.4 0-.5 0-.9-.4-.9-.9l-.1-7.3c0-.5.3-.9.8-.9Z"/></svg>Sigue en tu reporte completo</span></div>
     </div>
     <div class="elems" id="rElems" hidden></div>
     <div class="launch" id="launch" hidden><span class="offer" id="lOffer"></span><span class="label">Precio de lanzamiento</span><p><s id="lOld"></s><b id="lNew"></b></p><small>Pago único</small></div>
@@ -520,9 +532,9 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <span class="label">Se desbloquea con tu reporte</span>
       <div class="locks" id="rLocks"></div>
       <div class="trustrow">
-        <div><i>⚡</i><b>Al instante</b><span>En pantalla, por email y en PDF.</span></div>
-        <div><i>✦</i><b>Garantía total</b><span>Si no te convence, te devolvemos el dinero.</span></div>
-        <div><i>🔒</i><b>Pago seguro</b><span>Con Mercado Pago. Pago único, sin suscripciones.</span></div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.6 5.4 13.1c-.3.4 0 .9.4.9h5.1l-1.6 7.3c-.1.5.5.8.8.4l7.8-10.6c.3-.4 0-.9-.5-.9h-5l1.5-7.2c.1-.5-.5-.8-.7-.4Z"/></svg></i><b>Al instante</b><span>En pantalla, por email y en PDF.</span></div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c.4 2.7 1.1 4.7 2.5 6.1 1.4 1.4 3.4 2.1 6.2 2.6-2.8.5-4.8 1.2-6.2 2.6-1.4 1.4-2.1 3.4-2.5 6.3-.5-2.9-1.2-4.9-2.6-6.3-1.4-1.4-3.4-2.1-6.1-2.6 2.7-.5 4.7-1.2 6.1-2.6 1.4-1.4 2.1-3.4 2.6-6.1Z"/></svg></i><b>Garantía total</b><span>Si no te convence, te devolvemos el dinero.</span></div>
+        <div><i><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 10.6V8.1c0-2.7 2-4.8 4.7-4.8s4.8 2.1 4.8 4.8v2.5M5.6 10.7c4.3-.3 8.6-.3 12.9 0 .5 0 .8.4.8.9l-.2 7.3c0 .5-.4.9-.9.9-4.2.3-8.2.3-12.4 0-.5 0-.9-.4-.9-.9l-.1-7.3c0-.5.3-.9.8-.9Z"/></svg></i><b>Pago seguro</b><span>Con Mercado Pago. Pago único, sin suscripciones.</span></div>
       </div>
     </div>
     <div class="rsec">
@@ -935,7 +947,7 @@ function showResult(notice){
   [['Tu miedo básico','Lo que más evitás es ••••••••'],['Tu Luna en '+lunaTxt+' × tu tipo','El choque que explica ••••••'],['Tu ala y tu instinto','Ala ? · ••••••'],['Con quién te llevás mejor','Tipo ? · El ••••••']].forEach(([k,v])=>{
     const d=document.createElement('div');d.className='lock';d.innerHTML='<span class="label"></span><span class="v"><span aria-hidden="true"></span></span><span class="k">Bloqueado</span>';d.children[0].textContent=k;d.querySelector('.v span').textContent=v;locks.appendChild(d);});
   const scs=$('rScores');scs.innerHTML='';(S.s||[]).slice().sort((a,b)=>b-a).forEach(v=>{const r=document.createElement('div');r.className='sc';r.innerHTML='<span class="muted">Tipo ?</span><span class="track"><i></i></span><span class="n"></span>';r.querySelector('i').style.width=v+'%';r.children[2].textContent=v;scs.appendChild(r);});
-  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;const ofTxt='🔥 '+Math.round((1-CONFIG.precio/CONFIG.precioRegular)*100)+'% OFF — Oferta por tiempo limitado';['lOffer','mrOffer','payOffer'].forEach(id=>{$(id).textContent=ofTxt;$(id).hidden=!lanz;});
+  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;const ofTxt='🔥 '+Math.round((1-CONFIG.precio/CONFIG.precioRegular)*100)+'% OFF · Oferta por tiempo limitado';['lOffer','mrOffer','payOffer'].forEach(id=>{$(id).textContent=ofTxt;$(id).hidden=!lanz;});
   if(lanz){$('priceOld').textContent=money(CONFIG.precioRegular);$('priceSmall').textContent='Precio de lanzamiento';$('lOld').textContent=money(CONFIG.precioRegular);$('lNew').textContent=money(CONFIG.precio);}$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
   show('sResult');
   paso('08_Resultado');

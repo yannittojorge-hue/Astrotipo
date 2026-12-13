@@ -189,9 +189,9 @@ DATOS INTERNOS QUE NO PODÉS MENCIONAR NI INSINUAR: Tipo ${perfil.eneatipo} del 
 REGLAS:
 1. Nunca nombres el número del eneatipo, el nombre del tipo (Reformador, Ayudador, Triunfador, Individualista, Investigador, Leal, Entusiasta, Desafiador, Pacificador), el ala ni el instinto.
 2. Mostrá cómo su Sol o su Luna se combinan con su motivación de fondo, descripta con palabras propias, en un patrón que probablemente reconozca.
-3. Un solo párrafo de 3 oraciones, entre 50 y 70 palabras, en segunda persona.
-4. Terminá con una oración que genere curiosidad por lo que todavía no sabe, sin hablar de precios ni pagos.
-5. Español rioplatense con voseo en todos los verbos. Sin títulos, listas ni markdown. Nada de frases de horóscopo.`;
+3. Un solo párrafo de 4 oraciones, entre 70 y 90 palabras, en segunda persona.
+4. Las dos primeras oraciones tienen que dar en el clavo con algo cotidiano y concreto que la persona reconozca (una situación con gente, con el trabajo o con decisiones), no descripciones abstractas. Terminá con una oración que genere curiosidad por lo que todavía no sabe, sin hablar de precios ni pagos.
+5. Español rioplatense con voseo, como lo diría una persona que te conoce, en frases cortas y simples. Prohibido: frases de horóscopo, metáforas de energía o del universo, "habla de", "esto significa que", rayas largas (—), listas de tres adjetivos, títulos, listas o markdown.`;
   const prohibido = /\b(eneatipo|tipo|ala)\s*(n[uú]mero\s*)?[1-9]\b|reformador|ayudador|triunfador|individualista|investigador|\bleal(es)?\b|entusiasta|desafiador|pacificador|autoconservaci|instinto (social|sexual)|subtipo/i;
   async function pedir(extra) {
     const ctrl = new AbortController();
