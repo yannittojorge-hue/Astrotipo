@@ -272,6 +272,46 @@ select:disabled{opacity:.45}
 .paysheet .sum{display:flex;justify-content:space-between;align-items:baseline;border:1px solid #DDD8CB;border-radius:12px;padding:12px 14px;margin:12px 0 4px;font-size:.95rem;color:#3C4060}
 .paysheet .sum b{font-size:1.15rem;color:#1E2442}
 .paysheet .x{background:none;border:0;font-size:1.6rem;line-height:1;cursor:pointer;color:#5B5F78;padding:2px 6px}
+/* Página de pago */
+.unlock{padding-top:18px}
+.ubk{display:inline-flex;align-items:center;gap:4px;color:var(--muted);text-decoration:none;font-size:.92rem;margin:0 0 14px}
+.ubox{border:1px solid rgba(216,180,106,.45);border-radius:20px;padding:24px 20px;background:linear-gradient(160deg,rgba(216,180,106,.15),rgba(216,180,106,.03) 65%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;margin-bottom:34px}
+.ubox .offer{align-self:center}
+.ubox h2{font-size:1.9rem;line-height:1.15;margin:4px 0 0}
+.usub{margin:0;color:var(--muted);font-size:1rem}
+.uteaser{display:flex;flex-direction:column;gap:4px;margin:10px 0 4px;padding:12px 16px;border:1px dashed rgba(216,180,106,.5);border-radius:14px;font-size:.92rem;color:var(--muted)}
+.uteaser>span:first-child{font-family:var(--f-display);font-size:1.4rem;color:var(--ink)}
+.uteaser b{font-weight:400;color:var(--accent)}
+.uprice{display:flex;align-items:baseline;gap:12px;margin:8px 0 0}
+.uprice s{color:var(--muted);font-size:1.25rem}
+.uprice b{font-family:var(--f-display);font-weight:400;font-size:3rem;line-height:1;color:var(--ink)}
+.uonce{margin:0 0 6px;color:var(--muted);font-size:.88rem}
+.ucta{width:100%;max-width:380px;font-size:1.05rem;padding:17px 24px}
+.umini{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.umini span{display:inline-flex;align-items:center;gap:5px}
+.umini .ico{color:var(--accent)}
+.uinc{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:14px}
+.uinc li{display:flex;gap:12px;align-items:flex-start}
+.uinc li>.ico{flex:0 0 22px;width:22px;height:22px;color:var(--accent);margin-top:2px}
+.uinc b{display:block;color:var(--ink)}
+.uinc span{display:block;color:var(--muted);font-size:.93rem;line-height:1.45}
+.uinc b span{display:inline;color:inherit;font-size:inherit;line-height:inherit}
+.usteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.usteps div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:.88rem;color:var(--muted);line-height:1.4}
+.usteps b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;color:var(--accent);line-height:1}
+.usafe{border:1px solid #3E6A4C;background:rgba(62,125,82,.14);border-radius:16px;padding:16px 18px;margin:0 0 34px}
+.usafe .uhd{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:1.05rem}
+.usafe .uhd .ico{width:22px;height:22px;color:#7FCB97}
+.usafe ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:.93rem;line-height:1.45;color:var(--ink)}
+.unlock .faq p{margin:10px 0 0;color:var(--muted);font-size:.95rem;line-height:1.5}
+.uend{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:30px 0 10px;border-top:1px solid var(--line)}
+.uend h3{font-size:1.5rem;margin:0}
+.uend p{margin:0;color:var(--muted)}
+.uline{font-size:.88rem}
+@media (max-width:420px){.usteps{grid-template-columns:1fr}.usteps div{flex-direction:row;align-items:center}.ubox h2{font-size:1.65rem}}
+.paysheet .safe{display:flex;gap:10px;align-items:flex-start;background:#EEF6EF;border:1px solid #CFE3D2;border-radius:12px;padding:10px 12px;margin:10px 0 6px;font-size:.86rem;line-height:1.45;color:#2F4A36}
+.paysheet .safe p{margin:0}.paysheet .safe b{color:#1F3A26}
+.paysheet .safe .ico{flex:0 0 22px;width:22px;height:22px;stroke:#2E7D4F}
 .paysheet .trust{font-size:.82rem;color:#5B5F78;margin-top:10px;line-height:1.5}
 .paysheet .msg{border-radius:10px;padding:10px 12px;margin:10px 0 0;font-size:.92rem}
 .paysheet .msg.bad{background:#FDECEA;color:#8A2418}
@@ -331,7 +371,7 @@ td .gen{font-size:.76rem;color:var(--muted)}
         <p class="lead">Respondés 31 situaciones de todos los días, cargás cuándo y dónde naciste, y te armamos un reporte que junta tu eneatipo con tu carta natal. Lleva unos 10 minutos.</p>
         <div><button class="btn" type="button" data-go="quiz">Empezar el test</button></div>
         <div class="facts"><span>8 a 10 minutos</span><span>Desde el celular</span><span>Sin crear cuenta</span></div>
-        <div class="proof"><span>Más de <b>500 personas</b> ya hicieron su test</span></div>
+        <div class="proof"><span>Más de <b id="cuantos">600 personas</b> ya hicieron el test</span></div>
       </div>
       <div class="hero-wheel">
         <svg class="wheel" id="heroWheel" viewBox="-185 -185 370 370" role="img" aria-label="Rueda zodiacal con el cielo de hoy y el símbolo del Eneagrama en el centro"></svg>
@@ -568,9 +608,71 @@ td .gen{font-size:.76rem;color:var(--muted)}
       <p class="promise" id="payPromise"></p>
       <div class="sum"><span>Reporte Astrotipo completo</span><span><s id="paySumOld" hidden></s> <b id="paySum"></b></span></div>
       <p class="msg bad" id="payMsg" hidden></p>
+      <div class="safe"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c2.6 1.7 5.2 2.5 7.8 2.6.2 6.9-2.3 12-7.8 15.6C6.5 17.4 4 12.3 4.2 5.4c2.6-.1 5.2-.9 7.8-2.6Z"/><path d="m8.6 11.9 2.3 2.3 4.6-4.8"/></svg><p><b>El formulario es de Mercado Pago:</b> tus datos de tarjeta nunca pasan por nuestro sitio. Podés pagar con tarjeta de crédito, débito o saldo de Mercado Pago.</p></div>
       <div id="brickBox"></div>
-      <p class="trust">Pago procesado por Mercado Pago. No guardamos los datos de tu tarjeta. Pago único, sin suscripciones. Si no te convence, te devolvemos el dinero.</p>
+      <p class="trust">Pago único, sin suscripciones. Si no te convence, te devolvemos el dinero.</p>
       <p class="alt">¿Preferís pagar en la página de Mercado Pago? <button class="linkbtn" type="button" id="payRedirect">Ir a Mercado Pago</button></p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PÁGINA DE PAGO (convence antes de pagar) ============ -->
+<main id="sUnlock" hidden>
+  <div class="wrap narrow screen unlock">
+    <button class="linkbtn ubk" type="button" id="uBack"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.8 5.6 8.4 12l6.4 6.4"/></svg>Volver a mi resultado</button>
+    <div class="stay" id="uStay" hidden><b>Tu resultado queda guardado.</b> Te mandamos el link por email para que lo abras cuando quieras.</div>
+    <div class="ubox">
+      <p class="offer" id="uOffer" hidden></p>
+      <h2 id="uTitle">Desbloqueá tu reporte completo</h2>
+      <p class="usub">Tu eneatipo, tu carta natal y el cruce entre los dos, escrito para vos.</p>
+      <div class="uteaser">
+        <span>Tipo <b>?</b> <span class="blur" aria-hidden="true">El ••••••••</span></span>
+        <span id="uRare"></span>
+      </div>
+      <p class="uprice"><s id="uOld" hidden></s><b id="uNew"></b></p>
+      <p class="uonce">Pago único · sin suscripciones</p>
+      <button class="btn ucta" type="button" data-pay>Desbloquear mi reporte</button>
+      <div class="umini"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c2.6 1.7 5.2 2.5 7.8 2.6.2 6.9-2.3 12-7.8 15.6C6.5 17.4 4 12.3 4.2 5.4c2.6-.1 5.2-.9 7.8-2.6Z"/><path d="m8.6 11.9 2.3 2.3 4.6-4.8"/></svg>Pago con Mercado Pago</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.3 10.6V8.1c0-2.7 2-4.8 4.7-4.8s4.8 2.1 4.8 4.8v2.5M5.6 10.7c4.3-.3 8.6-.3 12.9 0 .5 0 .8.4.8.9l-.2 7.3c0 .5-.4.9-.9.9-4.2.3-8.2.3-12.4 0-.5 0-.9-.4-.9-.9l-.1-7.3c0-.5.3-.9.8-.9Z"/></svg>100% seguro</span><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9.3h10.2c2.6 0 4.6 2 4.6 4.6s-2 4.6-4.6 4.6H9.2"/><path d="m8 5.9-3.4 3.4L8 12.7"/></svg>Devolución garantizada</span></div>
+    </div>
+
+    <div class="rsec">
+      <span class="label">¿Qué incluye tu reporte?</span>
+      <ul class="uinc"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b>Tu eneatipo, tu ala y tu instinto</b><span>El tipo que salió más alto entre tus 9 puntajes, con tu deseo fundamental y tu miedo básico.</span></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b><span id="uLuna">Tu Luna</span> cruzada con tu tipo</b><span>El choque entre lo que sentís y lo que te mueve: ahí está la explicación de muchas de tus reacciones.</span></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b>Tus tres pilares: Sol, Luna y Ascendente</b><span>Calculados con tu fecha, hora y lugar de nacimiento, y explicados en palabras de todos los días.</span></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b>Todos tus planetas</b><span>Cómo pensás, cómo amás y cómo actuás cuando algo te importa.</span></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b>Tu sombra y tu mejor versión</b><span>Hacia dónde vas bajo estrés y qué te hace crecer.</span></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b>Tus vínculos</b><span>Con qué tipo te llevás mejor y por qué algunas personas te cuestan.</span></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.3 4.3 9.3-9.6"/></svg><div><b>Prácticas para tu día a día</b><span>Pensadas para tu combinación exacta de tipo y carta.</span></div></li></ul>
+    </div>
+
+    <div class="rsec">
+      <span class="label">Así lo recibís</span>
+      <div class="usteps">
+        <div><b>1</b><span>Pagás con Mercado Pago, en un minuto.</span></div>
+        <div><b>2</b><span>Lo leés al instante, en esta misma pantalla.</span></div>
+        <div><b>3</b><span>Te llega por email y lo podés bajar en PDF.</span></div>
+      </div>
+    </div>
+
+    <div class="usafe">
+      <p class="uhd"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c2.6 1.7 5.2 2.5 7.8 2.6.2 6.9-2.3 12-7.8 15.6C6.5 17.4 4 12.3 4.2 5.4c2.6-.1 5.2-.9 7.8-2.6Z"/><path d="m8.6 11.9 2.3 2.3 4.6-4.8"/></svg><b>Pago 100% seguro</b></p>
+      <ul>
+        <li>El pago se procesa con Mercado Pago. El formulario es de ellos: tus datos de tarjeta nunca pasan por nuestro sitio.</li>
+        <li>Podés pagar con tarjeta de crédito, débito o saldo de Mercado Pago.</li>
+        <li>Si el reporte no te convence, escribinos y te devolvemos el dinero. Sin vueltas.</li>
+      </ul>
+    </div>
+
+    <div class="rsec">
+      <span class="label">Preguntas frecuentes</span>
+      <div class="faq">
+        <details><summary>¿Cuándo lo recibo?</summary><p>Apenas se aprueba el pago lo ves en esta pantalla. También te llega por email, para que lo tengas siempre.</p></details>
+        <details><summary>¿Necesito saber de astrología o de eneagrama?</summary><p>No. Está escrito en palabras de todos los días, con ejemplos de situaciones concretas.</p></details>
+        <details><summary>¿Es una suscripción?</summary><p>No. Pagás una sola vez y el reporte es tuyo.</p></details>
+        <details><summary>¿Y si no me convence?</summary><p>Escribinos a hola@astrotipo.com.ar y te devolvemos el dinero.</p></details>
+      </div>
+    </div>
+
+    <div class="uend">
+      <h3>¿Listo para entender por qué sos como sos?</h3>
+      <p>Tu resultado ya está calculado. Solo falta abrirlo.</p>
+      <button class="btn ucta" type="button" data-pay>Desbloquear mi reporte</button>
+      <p class="uline" id="uLine"></p>
     </div>
   </div>
 </main>
@@ -808,7 +910,8 @@ let S=store.get('astrotipo',{})||{};
 const save=()=>store.set('astrotipo',S);
 const ans=new Array(QUIZ.length).fill(null);let qi=0;
 const $=id=>document.getElementById(id);
-const screens=['sLanding','sQuiz','sBirth','sEmail','sLoading','sResult','sReport','sError'];
+fetch('/api/contador').then(r=>r.json()).then(j=>{if(j&&j.personas>=600&&$('cuantos'))$('cuantos').textContent=j.personas.toLocaleString('es-AR')+' personas';}).catch(()=>{});
+const screens=['sLanding','sQuiz','sBirth','sEmail','sLoading','sResult','sUnlock','sReport','sError'];
 function show(id){screens.forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0);}
 const b64url=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const fromB64url=s=>{const b=s.replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));};
@@ -940,6 +1043,7 @@ function showResult(notice){
   const lunaTxt=ch.lunaAlt?ch.lunaAlt.join(' o '):ch.puntos.Luna.signo;
   $('rRare').textContent='Tu combinación de eneatipo y Luna en '+lunaTxt+' es una de las 108 posibles.';
   $('mrBtn').onclick=()=>$('payBtn').click();
+  $('uTitle').textContent=S.n?S.n+', desbloqueá tu reporte completo':'Desbloqueá tu reporte completo';$('uRare').textContent='Tu combinación con la Luna en '+lunaTxt+' es una de las 108 posibles.';$('uLuna').textContent='Tu Luna en '+lunaTxt;$('uStay').hidden=true;
   $('payTitle').textContent=S.n?S.n+', tu mapa te está esperando':'Tu mapa te está esperando';
   $('payPromise').innerHTML='';{const b=document.createElement('b');b.textContent='Apenas se apruebe el pago';$('payPromise').append(b,' vas a leer, en esta misma pantalla, tu eneatipo, tu miedo básico y el choque entre tu tipo y tu Luna en '+lunaTxt+'.');}
   const locks=$('rLocks');locks.innerHTML='';
@@ -947,8 +1051,11 @@ function showResult(notice){
   [['Tu miedo básico','Lo que más evitás es ••••••••'],['Tu Luna en '+lunaTxt+' × tu tipo','El choque que explica ••••••'],['Tu ala y tu instinto','Ala ? · ••••••'],['Con quién te llevás mejor','Tipo ? · El ••••••']].forEach(([k,v])=>{
     const d=document.createElement('div');d.className='lock';d.innerHTML='<span class="label"></span><span class="v"><span aria-hidden="true"></span></span><span class="k">Bloqueado</span>';d.children[0].textContent=k;d.querySelector('.v span').textContent=v;locks.appendChild(d);});
   const scs=$('rScores');scs.innerHTML='';(S.s||[]).slice().sort((a,b)=>b-a).forEach(v=>{const r=document.createElement('div');r.className='sc';r.innerHTML='<span class="muted">Tipo ?</span><span class="track"><i></i></span><span class="n"></span>';r.querySelector('i').style.width=v+'%';r.children[2].textContent=v;scs.appendChild(r);});
-  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;const ofTxt='🔥 '+Math.round((1-CONFIG.precio/CONFIG.precioRegular)*100)+'% OFF · Oferta por tiempo limitado';['lOffer','mrOffer','payOffer'].forEach(id=>{$(id).textContent=ofTxt;$(id).hidden=!lanz;});
-  if(lanz){$('priceOld').textContent=money(CONFIG.precioRegular);$('priceSmall').textContent='Precio de lanzamiento';$('lOld').textContent=money(CONFIG.precioRegular);$('lNew').textContent=money(CONFIG.precio);}$('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
+  $('priceTxt').textContent=money(CONFIG.precio);const lanz=CONFIG.precioRegular>CONFIG.precio;$('priceOld').hidden=!lanz;$('launch').hidden=!lanz;const ofTxt='🔥 '+Math.round((1-CONFIG.precio/CONFIG.precioRegular)*100)+'% OFF · Oferta por tiempo limitado';['lOffer','mrOffer','payOffer','uOffer'].forEach(id=>{$(id).textContent=ofTxt;$(id).hidden=!lanz;});
+  if(lanz){$('priceOld').textContent=money(CONFIG.precioRegular);$('priceSmall').textContent='Precio de lanzamiento';$('lOld').textContent=money(CONFIG.precioRegular);$('lNew').textContent=money(CONFIG.precio);}
+  $('uNew').textContent=money(CONFIG.precio);$('uOld').hidden=!lanz;if(lanz)$('uOld').textContent=money(CONFIG.precioRegular);document.querySelectorAll('[data-pay]').forEach(b=>{b.disabled=false;b.textContent='Desbloquear mi reporte — '+money(CONFIG.precio);});
+  $('uLine').textContent=lanz?'Precio de lanzamiento: '+money(CONFIG.precioRegular)+' → '+money(CONFIG.precio)+' ('+Math.round((1-CONFIG.precio/CONFIG.precioRegular)*100)+'% OFF)':'Pago único de '+money(CONFIG.precio);
+  $('payErr').hidden=true;$('payBtn').disabled=false;$('payBtn').textContent='Desbloquear mi reporte';
   show('sResult');
   paso('08_Resultado');
   if(once('view_paywall_'+S.u+S.t)){ga('view_paywall');fb('ViewContent',{content_name:'Reporte Astrotipo',value:CONFIG.precio,currency:'ARS'});}
@@ -959,12 +1066,13 @@ const PAGO_NUEVO=(()=>{try{const q=new URLSearchParams(location.search).get('pag
   if(q==='viejo')localStorage.setItem('pago_viejo','1');if(q==='nuevo')localStorage.removeItem('pago_viejo');
   return localStorage.getItem('pago_viejo')!=='1';}catch(e){return true;}})();
 function marcarInicioPago(){paso('09_TocaPagar');ga('begin_checkout',{value:CONFIG.precio,currency:'ARS'});fb('InitiateCheckout',{value:CONFIG.precio,currency:'ARS',num_items:1});}
-async function irAMercadoPago(yaMarcado){const btn=$('payBtn'),err=$('payErr');err.hidden=true;btn.disabled=true;btn.textContent='Abriendo Mercado Pago…';
+async function irAMercadoPago(yaMarcado,boton){const btn=boton||$('payBtn'),txt=btn.textContent,err=$('payErr');err.hidden=true;btn.disabled=true;btn.textContent='Abriendo Mercado Pago…';
   if(!yaMarcado)marcarInicioPago();
   try{const r=await fetch('/api/mp_create_preference',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token()})});
     const j=await r.json().catch(()=>({}));if(!r.ok||!j.init_point)throw new Error(j.error||'');
     window.location.href=j.init_point;}
-  catch(e){btn.disabled=false;btn.textContent='Desbloquear mi reporte';err.hidden=false;err.textContent='No pudimos abrir Mercado Pago. Probá de nuevo en unos segundos.';}}
+  catch(e){btn.disabled=false;btn.textContent=txt;if(boton){alertaPago('No pudimos abrir Mercado Pago. Probá de nuevo en unos segundos.');}else{err.hidden=false;err.textContent='No pudimos abrir Mercado Pago. Probá de nuevo en unos segundos.';}}}
+function alertaPago(t){const st=$('uStay');st.hidden=false;st.textContent=t;window.scrollTo({top:0,behavior:'smooth'});}
 let brickCtl=null,mpSdk=null;
 function cargarSdkMp(){return mpSdk||(mpSdk=new Promise((ok,ko)=>{if(window.MercadoPago)return ok();const s=document.createElement('script');s.src='https://sdk.mercadopago.com/js/v2';s.onload=()=>ok();s.onerror=()=>{mpSdk=null;ko(new Error('No cargó Mercado Pago'));};document.head.appendChild(s);}));}
 function mensajePago(t){const m=$('payMsg');m.hidden=!t;m.textContent=t||'';}
@@ -996,8 +1104,8 @@ async function montarBrick(publicKey){
     }
   });
 }
-async function abrirPagoIntegrado(){
-  const btn=$('payBtn');$('payErr').hidden=true;marcarInicioPago();
+async function abrirPagoIntegrado(btn){
+  const txt=btn.textContent;
   btn.disabled=true;btn.textContent='Abriendo el pago…';
   try{
     const [cfg]=await Promise.all([fetch('/api/mp_config').then(r=>r.json()),cargarSdkMp()]);
@@ -1005,12 +1113,17 @@ async function abrirPagoIntegrado(){
     $('paySum').textContent=money(CONFIG.precio);if(CONFIG.precioRegular>CONFIG.precio){$('paySumOld').hidden=false;$('paySumOld').textContent=money(CONFIG.precioRegular);}mensajePago('');
     $('paySheet').hidden=false;document.body.style.overflow='hidden';
     await montarBrick(cfg.publicKey);
-    btn.disabled=false;btn.textContent='Desbloquear mi reporte';
-  }catch(e){console.error(e);await cerrarPago();irAMercadoPago(true);} // si algo falla, sigue el pago de siempre
+    btn.disabled=false;btn.textContent=txt;
+  }catch(e){console.error(e);await cerrarPago();btn.disabled=false;btn.textContent=txt;irAMercadoPago(true,btn);} // si algo falla, sigue el pago de siempre
 }
-$('payBtn').onclick=()=>PAGO_NUEVO?abrirPagoIntegrado():irAMercadoPago();
-$('payClose').onclick=()=>{paso('09e_CierraSinPagar');cerrarPago();$('rStay').hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
-$('payRedirect').onclick=async()=>{await cerrarPago();irAMercadoPago(true);};
+// Del resultado se pasa a la página de pago, que convence antes de pedir la tarjeta
+function abrirPaginaPago(){marcarInicioPago();$('uStay').hidden=true;show('sUnlock');try{history.pushState({astro:'pago'},'');}catch(e){}}
+$('payBtn').onclick=abrirPaginaPago;
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{paso('09f_TocaEnPagina');PAGO_NUEVO?abrirPagoIntegrado(b):irAMercadoPago(true,b);});
+$('uBack').onclick=()=>{if(history.state&&history.state.astro==='pago')history.back();else show('sResult');};
+window.addEventListener('popstate',()=>{if(!$('paySheet').hidden){cerrarPago();return;}if(!$('sUnlock').hidden)show('sResult');});
+$('payClose').onclick=()=>{paso('09e_CierraSinPagar');cerrarPago();const st=$('uStay');st.hidden=false;st.innerHTML='<b>Tu resultado queda guardado.</b> Te mandamos el link por email para que lo abras cuando quieras.';window.scrollTo({top:0,behavior:'smooth'});};
+$('payRedirect').onclick=async()=>{await cerrarPago();irAMercadoPago(true,document.querySelector('[data-pay]'));};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('paySheet').hidden)cerrarPago();});
 
 /* ================= REPORTE ================= */
