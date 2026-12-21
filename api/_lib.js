@@ -222,8 +222,8 @@ REGLAS:
 //   ASTRO_COMPRO "SI" cuando compró (corta la secuencia de emails)
 //   ASTRO_PAGO   id del último pago cuyo reporte ya se mandó (evita duplicados)
 // NOMBRE se comparte con MiEneatipo.
-const brevoKey = () => process.env.BREVO_API_KEY;
-const emailNorm = e => String(e || "").trim().toLowerCase();
+export const brevoKey = () => process.env.BREVO_API_KEY;
+export const emailNorm = e => String(e || "").trim().toLowerCase();
 
 export async function guardarContacto(email, atributos, listIds) {
   const apiKey = brevoKey();
