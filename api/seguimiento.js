@@ -23,6 +23,24 @@ function emailOpinion(nombre) {
   };
 }
 
+// Pedido de permiso para publicar un comentario (una sola vez, aprobado por Jor caso por caso).
+// Se manda solo si la persona ya recibió el pedido de opinión (ASTRO_PASO = 9) y queda marcada con ASTRO_PASO = 10.
+const PERMISOS = ["victor23silva@yahoo.com.ar"];
+function emailPermiso(nombre) {
+  const n = String(nombre || "").trim().split(/\s+/)[0];
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const p = t => `<p style="margin:0 0 14px 0;font-size:16px;line-height:1.55;color:#1E2442;">${t}</p>`;
+  return {
+    asunto: n ? `${n}, gracias por tu comentario` : "Gracias por tu comentario",
+    html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px 20px;">` +
+      p(n ? `Hola, ${esc(n)}:` : "Hola:") +
+      p("Gracias por tu respuesta. Nos alegra mucho que el reporte te haya servido.") +
+      p("¿Nos das permiso para publicar tu comentario en la página, solo con tu nombre de pila (sin apellido ni foto)? Con responder \"sí\" a este email alcanza.") +
+      p("Si preferís que quede entre nosotros, no hay ningún problema.") +
+      p("El equipo de Astrotipo<br>hola@astrotipo.com.ar") + `</div>`,
+  };
+}
+
 const hoyAR = () => new Date(Date.now() - 3 * 3600000).toISOString().slice(0, 10); // fecha de Argentina
 
 async function contactosDeLaLista(apiKey, listId) {
@@ -57,7 +75,8 @@ export default async function handler(req, res) {
       const k = String(Number(a.ASTRO_PASO) || 0);
       estado.ultimoEmail[k] = (estado.ultimoEmail[k] || 0) + 1;
     }
-    const opinion = todos.filter(c => !c.emailBlacklisted && String((c.attributes || {}).ASTRO_COMPRO || "").toUpperCase() === "SI" && Number((c.attributes || {}).ASTRO_PASO) !== 9);
+    const opinion = todos.filter(c => !c.emailBlacklisted && String((c.attributes || {}).ASTRO_COMPRO || "").toUpperCase() === "SI" && Number((c.attributes || {}).ASTRO_PASO) < 9);
+    const permisos = todos.filter(c => !c.emailBlacklisted && PERMISOS.includes(String(c.email).toLowerCase()) && Number((c.attributes || {}).ASTRO_PASO) === 9);
     const contactos = todos
       .filter(c => !c.emailBlacklisted)
       .map(c => ({ email: c.email, attrs: c.attributes || {}, paso: siguientePaso(c.attributes, hoy) }))
@@ -65,7 +84,7 @@ export default async function handler(req, res) {
       // Primero los más recientes: son los que más chances tienen de comprar
       .sort((a, b) => String(b.attrs.ASTRO_FECHA || "").localeCompare(String(a.attrs.ASTRO_FECHA || "")));
 
-    const resumen = { hoy, enviar, pendientes: contactos.length, porPaso: {}, enviados: 0, errores: 0, estado, opinionPendientes: OPINION_ACTIVO ? opinion.length : 0, opinionEnviados: 0 };
+    const resumen = { hoy, enviar, pendientes: contactos.length, porPaso: {}, enviados: 0, errores: 0, estado, opinionPendientes: OPINION_ACTIVO ? opinion.length : 0, opinionEnviados: 0, permisosPendientes: permisos.length, permisosEnviados: 0 };
     for (const c of contactos) resumen.porPaso[c.paso] = (resumen.porPaso[c.paso] || 0) + 1;
     if (!enviar) return res.status(200).json(resumen);
 
@@ -110,6 +129,23 @@ export default async function handler(req, res) {
         }),
       });
       if (r.status === 201 || r.status === 200) resumen.opinionEnviados++; else resumen.errores++;
+    }
+    for (const c of permisos) {
+      const mail = emailPermiso((c.attributes || {}).NOMBRE);
+      const marca = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(c.email)}`, {
+        method: "PUT", headers: { "Content-Type": "application/json", "api-key": apiKey },
+        body: JSON.stringify({ attributes: { ASTRO_PASO: 10, ASTRO_ENVIO: hoy } }),
+      });
+      if (marca.status !== 204) { resumen.errores++; continue; }
+      const r = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST", headers: { "Content-Type": "application/json", "api-key": apiKey },
+        body: JSON.stringify({
+          sender: { name: "Astrotipo", email: "hola@astrotipo.com.ar" },
+          to: [{ email: c.email }], replyTo: { email: "hola@astrotipo.com.ar", name: "Astrotipo" },
+          subject: mail.asunto, htmlContent: mail.html, tags: ["permiso-astrotipo"],
+        }),
+      });
+      if (r.status === 201 || r.status === 200) resumen.permisosEnviados++; else resumen.errores++;
     }
     return res.status(200).json(resumen);
   } catch (e) {

@@ -3,14 +3,14 @@
 // (la que dispara la secuencia de emails).
 import { guardarContacto, BASE_URL, brevoKey, emailNorm } from "./_lib.js";
 
-// Si ya recibió el pedido de opinión (ASTRO_PASO = 9) no se reinicia, para no mandárselo de nuevo
+// Si ya recibió el pedido de opinión (ASTRO_PASO 9 o 10) no se reinicia, para no mandárselo de nuevo
 async function yaPidioOpinion(email) {
   try {
     const k = brevoKey(); if (!k) return false;
     const r = await fetch(`https://api.brevo.com/v3/contacts/${encodeURIComponent(emailNorm(email))}`, { headers: { "api-key": k } });
     if (!r.ok) return false;
     const j = await r.json();
-    return Number((j.attributes || {}).ASTRO_PASO) === 9;
+    return Number((j.attributes || {}).ASTRO_PASO) >= 9;
   } catch { return false; }
 }
 
